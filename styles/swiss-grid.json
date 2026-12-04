@@ -1,0 +1,240 @@
+{
+  "slug": "swiss-grid",
+  "name": "Swiss / International Grid",
+  "cluster": 3,
+  "corpus_n": 63,
+  "one_liner": "One grid, one accent, one hierarchy. Information as the ornament.",
+  "use_when": [
+    "exhibitions and museums",
+    "lectures and symposia",
+    "architecture and design studios",
+    "institutional reports"
+  ],
+  "avoid_when": [
+    "playful consumer launches",
+    "anything needing texture or mood",
+    "posters with fewer than 8 words"
+  ],
+  "measured": {
+    "whitespace_pct": 48.4,
+    "colours_median": 5.0,
+    "contrast_median": 14.42,
+    "sat_p90_median": 0.529,
+    "mono_pct": 30.2,
+    "light_ground_pct": 36.5,
+    "edge_density": 0.0889,
+    "texture": 0.793,
+    "symmetry": {
+      "h": 0.853,
+      "v": 0.84
+    },
+    "aspect": {
+      "median": 1.0,
+      "portrait": 0.222,
+      "squareish": 0.778,
+      "landscape": 0.0
+    },
+    "mass_zone": {
+      "top": 0.506,
+      "middle": 0.554,
+      "bottom": 0.507,
+      "left": 0.477,
+      "centre": 0.662,
+      "right": 0.506
+    },
+    "corpus_palette": [
+      "#040506",
+      "#F0F0EF",
+      "#CEBBC3",
+      "#6A8A9A",
+      "#38383C",
+      "#ED8338"
+    ],
+    "corpus_accents": [
+      "#080808",
+      "#3F759C",
+      "#C89CB4",
+      "#EE8630"
+    ],
+    "mass_grid_5x7": [
+      [
+        0.253,
+        0.479,
+        0.581,
+        0.594,
+        0.604,
+        0.498,
+        0.272
+      ],
+      [
+        0.25,
+        0.556,
+        0.683,
+        0.7,
+        0.73,
+        0.596,
+        0.282
+      ],
+      [
+        0.249,
+        0.565,
+        0.72,
+        0.724,
+        0.722,
+        0.611,
+        0.285
+      ],
+      [
+        0.25,
+        0.568,
+        0.722,
+        0.719,
+        0.72,
+        0.6,
+        0.285
+      ],
+      [
+        0.243,
+        0.474,
+        0.565,
+        0.57,
+        0.575,
+        0.509,
+        0.3
+      ]
+    ]
+  },
+  "geometry": {
+    "aspect": "1:1",
+    "margin_cqw": [
+      5,
+      7
+    ],
+    "grid": {
+      "cols": 12,
+      "rows": 12
+    },
+    "align": "flush left, rag right; baseline-locked"
+  },
+  "colour": {
+    "ground": "#F0F0EF",
+    "ink": "#040506",
+    "accent": [
+      "#3F759C",
+      "#C89CB4",
+      "#EE8630"
+    ],
+    "accent_policy": "pick exactly one; use it on <= 8% of the sheet",
+    "max_colours": 3,
+    "contrast_target": ">= 12:1 ink-on-ground",
+    "forbidden": [
+      "gradient",
+      "texture",
+      "more than one accent",
+      "centred text"
+    ]
+  },
+  "type": {
+    "display": {
+      "stack": "\"Helvetica Neue\", Helvetica, Arial, sans-serif",
+      "case": "sentence",
+      "weight": 700,
+      "size_cqw": [
+        5,
+        8
+      ],
+      "leading": [
+        0.95,
+        1.02
+      ],
+      "tracking": [
+        -0.02,
+        -0.008
+      ]
+    },
+    "micro": {
+      "stack": "\"Helvetica Neue\", Helvetica, Arial, sans-serif",
+      "case": "sentence",
+      "weight": 400,
+      "size_cqw": [
+        0.85,
+        1.1
+      ],
+      "leading": [
+        1.05,
+        1.18
+      ],
+      "tracking": [
+        0,
+        0.01
+      ],
+      "rule": "uppercase micro type is set tight — 1.05-1.18 leading, never 1.3+. Loose micro leading is the single fastest way to make a poster look like a wireframe."
+    },
+    "scale_ratio": 8,
+    "max_chars": {
+      "display": 34,
+      "micro": 48
+    },
+    "hierarchy": "heading / subhead / caption / folio - four steps, always all four"
+  },
+  "texture": {
+    "grain": {
+      "opacity": 0.14,
+      "base_frequency": 1.2,
+      "blend": "multiply"
+    },
+    "halftone": null
+  },
+  "mass": {
+    "whitespace_pct": [
+      44,
+      54
+    ],
+    "centre_bias": "centre",
+    "rule": "one dominant field, everything else subordinate; the accent must never sit on the optical centre"
+  },
+  "layouts": [
+    {
+      "id": "01",
+      "name": "Colour field + type block",
+      "note": "one full-bleed block, type on the grid"
+    },
+    {
+      "id": "02",
+      "name": "Rule-line hierarchy",
+      "note": "hairlines separate four type sizes"
+    },
+    {
+      "id": "03",
+      "name": "Asymmetric split",
+      "note": "6/6 column split with a hard vertical edge"
+    }
+  ],
+  "anti_patterns": [
+    "centred composition",
+    "decorative type",
+    "two accents",
+    "rotated text",
+    "drop caps"
+  ],
+  "verification": [
+    "every element snaps to a column",
+    "exactly 4 type sizes",
+    "accent area <= 8%",
+    "no line wider than 48 characters"
+  ],
+  "provenance": [
+    "poster_0016.jpg",
+    "poster_0066.jpg",
+    "poster_0069.jpg",
+    "poster_0087.jpg",
+    "poster_0118.jpg",
+    "poster_0119.jpg",
+    "poster_0127.jpg",
+    "poster_0131.jpg"
+  ],
+  "matrix_type": {
+    "enabled": false,
+    "reason": "this style is built on continuous letterforms; a bitmap mark would contradict it"
+  }
+}

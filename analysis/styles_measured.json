@@ -1,0 +1,1052 @@
+{
+  "mono-brutalist": {
+    "slug": "mono-brutalist",
+    "name": "Mono Brutalist",
+    "cluster": 0,
+    "n": 56,
+    "palette": [
+      "#030404",
+      "#EBECEC",
+      "#282929",
+      "#C6C4BE",
+      "#757375",
+      "#A38C2C"
+    ],
+    "accents": [
+      "#010304",
+      "#A28F28",
+      "#5B5C5A",
+      "#F1C39B"
+    ],
+    "aspect": {
+      "median": 0.801,
+      "portrait": 0.625,
+      "squareish": 0.357,
+      "landscape": 0.018
+    },
+    "whitespace_pct": 51.9,
+    "colours_median": 5.0,
+    "contrast_median": 15.55,
+    "sat_p90_median": 0.018,
+    "mono_pct": 66.1,
+    "light_ground_pct": 42.9,
+    "edge_density": 0.0789,
+    "texture": 0.795,
+    "sym_h": 0.792,
+    "sym_v": 0.8,
+    "mass_grid": [
+      [
+        0.321,
+        0.386,
+        0.434,
+        0.434,
+        0.429,
+        0.377,
+        0.313
+      ],
+      [
+        0.364,
+        0.567,
+        0.668,
+        0.649,
+        0.582,
+        0.522,
+        0.394
+      ],
+      [
+        0.369,
+        0.58,
+        0.646,
+        0.702,
+        0.668,
+        0.576,
+        0.414
+      ],
+      [
+        0.377,
+        0.52,
+        0.62,
+        0.672,
+        0.628,
+        0.56,
+        0.385
+      ],
+      [
+        0.342,
+        0.392,
+        0.43,
+        0.431,
+        0.413,
+        0.37,
+        0.32
+      ]
+    ],
+    "mass_zone": {
+      "top": 0.46,
+      "middle": 0.565,
+      "bottom": 0.461,
+      "left": 0.468,
+      "centre": 0.56,
+      "right": 0.463
+    },
+    "provenance": [
+      "poster_0025.jpg",
+      "poster_0051.jpg",
+      "poster_0052.jpg",
+      "poster_0053.jpg",
+      "poster_0067.jpg",
+      "poster_0071.jpg",
+      "poster_0090.jpg",
+      "poster_0116.jpg",
+      "poster_0120.jpg",
+      "poster_0121.jpg",
+      "poster_0188.jpg",
+      "poster_0222.jpg"
+    ]
+  },
+  "risograph-overprint": {
+    "slug": "risograph-overprint",
+    "name": "Risograph / Overprint",
+    "cluster": 1,
+    "n": 63,
+    "palette": [
+      "#151515",
+      "#E4E5E5",
+      "#C0B6AF",
+      "#4C4D57",
+      "#728385",
+      "#DC6138"
+    ],
+    "accents": [
+      "#10100F",
+      "#4B637C",
+      "#DB533E",
+      "#BEB482"
+    ],
+    "aspect": {
+      "median": 0.801,
+      "portrait": 0.556,
+      "squareish": 0.397,
+      "landscape": 0.048
+    },
+    "whitespace_pct": 34.8,
+    "colours_median": 6.0,
+    "contrast_median": 2.57,
+    "sat_p90_median": 0.8,
+    "mono_pct": 3.2,
+    "light_ground_pct": 33.3,
+    "edge_density": 0.1457,
+    "texture": 0.798,
+    "sym_h": 0.749,
+    "sym_v": 0.709,
+    "mass_grid": [
+      [
+        0.505,
+        0.586,
+        0.593,
+        0.609,
+        0.583,
+        0.629,
+        0.597
+      ],
+      [
+        0.612,
+        0.73,
+        0.732,
+        0.713,
+        0.685,
+        0.725,
+        0.646
+      ],
+      [
+        0.598,
+        0.72,
+        0.727,
+        0.732,
+        0.716,
+        0.712,
+        0.611
+      ],
+      [
+        0.617,
+        0.737,
+        0.73,
+        0.729,
+        0.739,
+        0.733,
+        0.625
+      ],
+      [
+        0.532,
+        0.628,
+        0.606,
+        0.593,
+        0.599,
+        0.648,
+        0.561
+      ]
+    ],
+    "mass_zone": {
+      "top": 0.639,
+      "middle": 0.688,
+      "bottom": 0.648,
+      "left": 0.643,
+      "centre": 0.672,
+      "right": 0.654
+    },
+    "provenance": [
+      "poster_0005.jpg",
+      "poster_0031.jpg",
+      "poster_0044.jpg",
+      "poster_0050.jpg",
+      "poster_0101.jpg",
+      "poster_0106.jpg",
+      "poster_0168.jpg",
+      "poster_0199.jpg",
+      "poster_0217.jpg",
+      "poster_0220.jpg",
+      "poster_0227.jpg",
+      "poster_0247.jpg"
+    ]
+  },
+  "swiss-grid": {
+    "slug": "swiss-grid",
+    "name": "Swiss / International Grid",
+    "cluster": 3,
+    "n": 63,
+    "palette": [
+      "#040506",
+      "#F0F0EF",
+      "#CEBBC3",
+      "#6A8A9A",
+      "#38383C",
+      "#ED8338"
+    ],
+    "accents": [
+      "#080808",
+      "#3F759C",
+      "#C89CB4",
+      "#EE8630"
+    ],
+    "aspect": {
+      "median": 1.0,
+      "portrait": 0.222,
+      "squareish": 0.778,
+      "landscape": 0.0
+    },
+    "whitespace_pct": 48.4,
+    "colours_median": 5.0,
+    "contrast_median": 14.42,
+    "sat_p90_median": 0.529,
+    "mono_pct": 30.2,
+    "light_ground_pct": 36.5,
+    "edge_density": 0.0889,
+    "texture": 0.793,
+    "sym_h": 0.853,
+    "sym_v": 0.84,
+    "mass_grid": [
+      [
+        0.253,
+        0.479,
+        0.581,
+        0.594,
+        0.604,
+        0.498,
+        0.272
+      ],
+      [
+        0.25,
+        0.556,
+        0.683,
+        0.7,
+        0.73,
+        0.596,
+        0.282
+      ],
+      [
+        0.249,
+        0.565,
+        0.72,
+        0.724,
+        0.722,
+        0.611,
+        0.285
+      ],
+      [
+        0.25,
+        0.568,
+        0.722,
+        0.719,
+        0.72,
+        0.6,
+        0.285
+      ],
+      [
+        0.243,
+        0.474,
+        0.565,
+        0.57,
+        0.575,
+        0.509,
+        0.3
+      ]
+    ],
+    "mass_zone": {
+      "top": 0.506,
+      "middle": 0.554,
+      "bottom": 0.507,
+      "left": 0.477,
+      "centre": 0.662,
+      "right": 0.506
+    },
+    "provenance": [
+      "poster_0016.jpg",
+      "poster_0066.jpg",
+      "poster_0069.jpg",
+      "poster_0087.jpg",
+      "poster_0118.jpg",
+      "poster_0119.jpg",
+      "poster_0127.jpg",
+      "poster_0131.jpg",
+      "poster_0142.jpg",
+      "poster_0144.jpg",
+      "poster_0200.jpg",
+      "poster_0204.jpg"
+    ]
+  },
+  "vibrant-graphic": {
+    "slug": "vibrant-graphic",
+    "name": "Vibrant Graphic / Pattern",
+    "cluster": 4,
+    "n": 130,
+    "palette": [
+      "#0A0A0B",
+      "#E8E8E7",
+      "#BBA3A7",
+      "#5A5951",
+      "#E05133",
+      "#366BBC"
+    ],
+    "accents": [
+      "#0A090B",
+      "#466B8A",
+      "#CB999A",
+      "#CD4433"
+    ],
+    "aspect": {
+      "median": 0.8,
+      "portrait": 0.792,
+      "squareish": 0.169,
+      "landscape": 0.038
+    },
+    "whitespace_pct": 45.9,
+    "colours_median": 5.0,
+    "contrast_median": 5.17,
+    "sat_p90_median": 0.665,
+    "mono_pct": 14.6,
+    "light_ground_pct": 26.2,
+    "edge_density": 0.0916,
+    "texture": 0.751,
+    "sym_h": 0.782,
+    "sym_v": 0.771,
+    "mass_grid": [
+      [
+        0.352,
+        0.454,
+        0.495,
+        0.51,
+        0.511,
+        0.464,
+        0.353
+      ],
+      [
+        0.377,
+        0.633,
+        0.726,
+        0.751,
+        0.744,
+        0.653,
+        0.379
+      ],
+      [
+        0.371,
+        0.643,
+        0.748,
+        0.753,
+        0.755,
+        0.664,
+        0.392
+      ],
+      [
+        0.373,
+        0.608,
+        0.714,
+        0.747,
+        0.724,
+        0.621,
+        0.36
+      ],
+      [
+        0.35,
+        0.439,
+        0.489,
+        0.496,
+        0.503,
+        0.451,
+        0.334
+      ]
+    ],
+    "mass_zone": {
+      "top": 0.529,
+      "middle": 0.618,
+      "bottom": 0.515,
+      "left": 0.518,
+      "centre": 0.644,
+      "right": 0.527
+    },
+    "provenance": [
+      "poster_0010.jpg",
+      "poster_0017.jpg",
+      "poster_0022.jpg",
+      "poster_0039.jpg",
+      "poster_0041.jpg",
+      "poster_0065.jpg",
+      "poster_0068.jpg",
+      "poster_0079.jpg",
+      "poster_0084.jpg",
+      "poster_0089.jpg",
+      "poster_0098.jpg",
+      "poster_0102.jpg"
+    ]
+  },
+  "halftone-type-lab": {
+    "slug": "halftone-type-lab",
+    "name": "Halftone Type Lab",
+    "cluster": 5,
+    "n": 87,
+    "palette": [
+      "#050606",
+      "#ECECEC",
+      "#34362D",
+      "#BCBEB9",
+      "#7A7A88",
+      "#CC6E32"
+    ],
+    "accents": [
+      "#030706",
+      "#D54C34",
+      "#565049",
+      "#C7CE78"
+    ],
+    "aspect": {
+      "median": 1.0,
+      "portrait": 0.31,
+      "squareish": 0.667,
+      "landscape": 0.023
+    },
+    "whitespace_pct": 52.8,
+    "colours_median": 5.0,
+    "contrast_median": 7.43,
+    "sat_p90_median": 0.086,
+    "mono_pct": 63.2,
+    "light_ground_pct": 36.8,
+    "edge_density": 0.0794,
+    "texture": 0.758,
+    "sym_h": 0.743,
+    "sym_v": 0.746,
+    "mass_grid": [
+      [
+        0.298,
+        0.387,
+        0.443,
+        0.483,
+        0.459,
+        0.416,
+        0.302
+      ],
+      [
+        0.328,
+        0.493,
+        0.614,
+        0.654,
+        0.607,
+        0.511,
+        0.311
+      ],
+      [
+        0.364,
+        0.539,
+        0.633,
+        0.629,
+        0.609,
+        0.505,
+        0.325
+      ],
+      [
+        0.339,
+        0.538,
+        0.632,
+        0.644,
+        0.626,
+        0.537,
+        0.327
+      ],
+      [
+        0.313,
+        0.433,
+        0.457,
+        0.506,
+        0.507,
+        0.434,
+        0.313
+      ]
+    ],
+    "mass_zone": {
+      "top": 0.45,
+      "middle": 0.515,
+      "bottom": 0.472,
+      "left": 0.454,
+      "centre": 0.567,
+      "right": 0.453
+    },
+    "provenance": [
+      "poster_0013.jpg",
+      "poster_0027.jpg",
+      "poster_0058.jpg",
+      "poster_0076.jpg",
+      "poster_0083.jpg",
+      "poster_0086.jpg",
+      "poster_0095.jpg",
+      "poster_0117.jpg",
+      "poster_0133.jpg",
+      "poster_0149.jpg",
+      "poster_0162.jpg",
+      "poster_0173.jpg"
+    ]
+  },
+  "chromatic-experimental": {
+    "slug": "chromatic-experimental",
+    "name": "Chromatic Experimental",
+    "cluster": 6,
+    "n": 94,
+    "palette": [
+      "#060606",
+      "#ECECEA",
+      "#2C362F",
+      "#6D787B",
+      "#C1B1B0",
+      "#DE8331"
+    ],
+    "accents": [
+      "#080B0A",
+      "#D35338",
+      "#E0BC65",
+      "#2C716E"
+    ],
+    "aspect": {
+      "median": 1.0,
+      "portrait": 0.234,
+      "squareish": 0.755,
+      "landscape": 0.011
+    },
+    "whitespace_pct": 49.2,
+    "colours_median": 5.0,
+    "contrast_median": 6.74,
+    "sat_p90_median": 0.404,
+    "mono_pct": 35.1,
+    "light_ground_pct": 28.7,
+    "edge_density": 0.0704,
+    "texture": 0.751,
+    "sym_h": 0.883,
+    "sym_v": 0.861,
+    "mass_grid": [
+      [
+        0.149,
+        0.484,
+        0.619,
+        0.622,
+        0.621,
+        0.484,
+        0.15
+      ],
+      [
+        0.145,
+        0.602,
+        0.794,
+        0.799,
+        0.815,
+        0.618,
+        0.133
+      ],
+      [
+        0.144,
+        0.613,
+        0.801,
+        0.808,
+        0.813,
+        0.593,
+        0.12
+      ],
+      [
+        0.15,
+        0.624,
+        0.819,
+        0.804,
+        0.805,
+        0.606,
+        0.124
+      ],
+      [
+        0.154,
+        0.459,
+        0.573,
+        0.566,
+        0.563,
+        0.447,
+        0.145
+      ]
+    ],
+    "mass_zone": {
+      "top": 0.502,
+      "middle": 0.556,
+      "bottom": 0.489,
+      "left": 0.476,
+      "centre": 0.721,
+      "right": 0.469
+    },
+    "provenance": [
+      "poster_0026.jpg",
+      "poster_0037.jpg",
+      "poster_0046.jpg",
+      "poster_0049.jpg",
+      "poster_0055.jpg",
+      "poster_0062.jpg",
+      "poster_0074.jpg",
+      "poster_0094.jpg",
+      "poster_0097.jpg",
+      "poster_0150.jpg",
+      "poster_0165.jpg",
+      "poster_0169.jpg"
+    ]
+  },
+  "grunge-collage": {
+    "slug": "grunge-collage",
+    "name": "Grunge Collage",
+    "cluster": 7,
+    "n": 92,
+    "palette": [
+      "#08080A",
+      "#EEEEED",
+      "#BEBDBA",
+      "#3D3A3B",
+      "#6C7688",
+      "#DD7554"
+    ],
+    "accents": [
+      "#060609",
+      "#D5876B",
+      "#493F41",
+      "#3C71C1"
+    ],
+    "aspect": {
+      "median": 0.801,
+      "portrait": 0.674,
+      "squareish": 0.304,
+      "landscape": 0.022
+    },
+    "whitespace_pct": 47.1,
+    "colours_median": 6.0,
+    "contrast_median": 4.99,
+    "sat_p90_median": 0.308,
+    "mono_pct": 39.1,
+    "light_ground_pct": 42.4,
+    "edge_density": 0.1006,
+    "texture": 0.749,
+    "sym_h": 0.751,
+    "sym_v": 0.743,
+    "mass_grid": [
+      [
+        0.386,
+        0.528,
+        0.535,
+        0.519,
+        0.531,
+        0.479,
+        0.364
+      ],
+      [
+        0.36,
+        0.572,
+        0.633,
+        0.633,
+        0.656,
+        0.583,
+        0.37
+      ],
+      [
+        0.392,
+        0.626,
+        0.69,
+        0.703,
+        0.704,
+        0.618,
+        0.373
+      ],
+      [
+        0.378,
+        0.613,
+        0.675,
+        0.693,
+        0.659,
+        0.588,
+        0.348
+      ],
+      [
+        0.38,
+        0.506,
+        0.53,
+        0.551,
+        0.527,
+        0.463,
+        0.342
+      ]
+    ],
+    "mass_zone": {
+      "top": 0.511,
+      "middle": 0.586,
+      "bottom": 0.518,
+      "left": 0.52,
+      "centre": 0.616,
+      "right": 0.507
+    },
+    "provenance": [
+      "poster_0001.jpg",
+      "poster_0009.jpg",
+      "poster_0011.jpg",
+      "poster_0021.jpg",
+      "poster_0030.jpg",
+      "poster_0032.jpg",
+      "poster_0040.jpg",
+      "poster_0042.jpg",
+      "poster_0048.jpg",
+      "poster_0056.jpg",
+      "poster_0064.jpg",
+      "poster_0096.jpg"
+    ]
+  },
+  "neo-swiss-geometric": {
+    "slug": "neo-swiss-geometric",
+    "name": "Neo-Swiss Geometric",
+    "cluster": 8,
+    "n": 121,
+    "palette": [
+      "#E9E7E4",
+      "#151613",
+      "#A9ABAC",
+      "#4D6480",
+      "#EDC01E",
+      "#D53223"
+    ],
+    "accents": [
+      "#10130E",
+      "#667D9F",
+      "#EDC02F",
+      "#D43123"
+    ],
+    "aspect": {
+      "median": 0.801,
+      "portrait": 0.612,
+      "squareish": 0.372,
+      "landscape": 0.017
+    },
+    "whitespace_pct": 54.1,
+    "colours_median": 5.0,
+    "contrast_median": 3.72,
+    "sat_p90_median": 0.525,
+    "mono_pct": 33.1,
+    "light_ground_pct": 54.5,
+    "edge_density": 0.0604,
+    "texture": 0.715,
+    "sym_h": 0.773,
+    "sym_v": 0.776,
+    "mass_grid": [
+      [
+        0.285,
+        0.382,
+        0.403,
+        0.414,
+        0.398,
+        0.379,
+        0.272
+      ],
+      [
+        0.299,
+        0.532,
+        0.636,
+        0.658,
+        0.637,
+        0.545,
+        0.301
+      ],
+      [
+        0.282,
+        0.565,
+        0.673,
+        0.67,
+        0.649,
+        0.562,
+        0.337
+      ],
+      [
+        0.308,
+        0.556,
+        0.645,
+        0.634,
+        0.59,
+        0.513,
+        0.297
+      ],
+      [
+        0.302,
+        0.411,
+        0.445,
+        0.426,
+        0.399,
+        0.378,
+        0.287
+      ]
+    ],
+    "mass_zone": {
+      "top": 0.439,
+      "middle": 0.534,
+      "bottom": 0.442,
+      "left": 0.448,
+      "centre": 0.552,
+      "right": 0.436
+    },
+    "provenance": [
+      "poster_0035.jpg",
+      "poster_0036.jpg",
+      "poster_0047.jpg",
+      "poster_0060.jpg",
+      "poster_0063.jpg",
+      "poster_0078.jpg",
+      "poster_0080.jpg",
+      "poster_0091.jpg",
+      "poster_0100.jpg",
+      "poster_0110.jpg",
+      "poster_0115.jpg",
+      "poster_0123.jpg"
+    ]
+  },
+  "system-microtype": {
+    "slug": "system-microtype",
+    "name": "System Microtype",
+    "cluster": 9,
+    "n": 74,
+    "palette": [
+      "#090A0A",
+      "#EEEEED",
+      "#C9C8C6",
+      "#363639",
+      "#7B8C7E",
+      "#E04F2E"
+    ],
+    "accents": [
+      "#050607",
+      "#DF4E2E",
+      "#476658",
+      "#B6A6B0"
+    ],
+    "aspect": {
+      "median": 1.0,
+      "portrait": 0.459,
+      "squareish": 0.514,
+      "landscape": 0.027
+    },
+    "whitespace_pct": 49.5,
+    "colours_median": 5.0,
+    "contrast_median": 10.51,
+    "sat_p90_median": 0.149,
+    "mono_pct": 58.1,
+    "light_ground_pct": 45.9,
+    "edge_density": 0.0861,
+    "texture": 0.784,
+    "sym_h": 0.784,
+    "sym_v": 0.782,
+    "mass_grid": [
+      [
+        0.395,
+        0.539,
+        0.55,
+        0.532,
+        0.523,
+        0.491,
+        0.374
+      ],
+      [
+        0.378,
+        0.567,
+        0.594,
+        0.591,
+        0.568,
+        0.513,
+        0.343
+      ],
+      [
+        0.396,
+        0.589,
+        0.601,
+        0.62,
+        0.605,
+        0.553,
+        0.366
+      ],
+      [
+        0.384,
+        0.57,
+        0.6,
+        0.64,
+        0.619,
+        0.544,
+        0.362
+      ],
+      [
+        0.342,
+        0.51,
+        0.536,
+        0.545,
+        0.532,
+        0.472,
+        0.323
+      ]
+    ],
+    "mass_zone": {
+      "top": 0.497,
+      "middle": 0.533,
+      "bottom": 0.498,
+      "left": 0.503,
+      "centre": 0.577,
+      "right": 0.479
+    },
+    "provenance": [
+      "poster_0004.jpg",
+      "poster_0028.jpg",
+      "poster_0038.jpg",
+      "poster_0043.jpg",
+      "poster_0045.jpg",
+      "poster_0070.jpg",
+      "poster_0072.jpg",
+      "poster_0077.jpg",
+      "poster_0082.jpg",
+      "poster_0085.jpg",
+      "poster_0103.jpg",
+      "poster_0105.jpg"
+    ]
+  },
+  "flat-illustration": {
+    "slug": "flat-illustration",
+    "name": "Flat Illustration",
+    "cluster": 11,
+    "n": 75,
+    "palette": [
+      "#E9EAE5",
+      "#0A0B0C",
+      "#CABEB4",
+      "#3E4442",
+      "#D76B3E",
+      "#6C878E"
+    ],
+    "accents": [
+      "#090A0C",
+      "#47696B",
+      "#D6B68A",
+      "#D5513A"
+    ],
+    "aspect": {
+      "median": 0.818,
+      "portrait": 0.507,
+      "squareish": 0.493,
+      "landscape": 0.0
+    },
+    "whitespace_pct": 51.3,
+    "colours_median": 5.0,
+    "contrast_median": 3.95,
+    "sat_p90_median": 0.604,
+    "mono_pct": 14.7,
+    "light_ground_pct": 52.0,
+    "edge_density": 0.0828,
+    "texture": 0.75,
+    "sym_h": 0.83,
+    "sym_v": 0.811,
+    "mass_grid": [
+      [
+        0.227,
+        0.399,
+        0.491,
+        0.479,
+        0.488,
+        0.402,
+        0.237
+      ],
+      [
+        0.227,
+        0.541,
+        0.745,
+        0.726,
+        0.731,
+        0.562,
+        0.288
+      ],
+      [
+        0.23,
+        0.555,
+        0.747,
+        0.751,
+        0.734,
+        0.577,
+        0.276
+      ],
+      [
+        0.211,
+        0.514,
+        0.681,
+        0.722,
+        0.701,
+        0.546,
+        0.246
+      ],
+      [
+        0.233,
+        0.43,
+        0.529,
+        0.55,
+        0.536,
+        0.463,
+        0.266
+      ]
+    ],
+    "mass_zone": {
+      "top": 0.467,
+      "middle": 0.553,
+      "bottom": 0.473,
+      "left": 0.451,
+      "centre": 0.641,
+      "right": 0.47
+    },
+    "provenance": [
+      "poster_0002.jpg",
+      "poster_0003.jpg",
+      "poster_0007.jpg",
+      "poster_0014.jpg",
+      "poster_0015.jpg",
+      "poster_0018.jpg",
+      "poster_0024.jpg",
+      "poster_0057.jpg",
+      "poster_0073.jpg",
+      "poster_0075.jpg",
+      "poster_0111.jpg",
+      "poster_0112.jpg"
+    ]
+  }
+}

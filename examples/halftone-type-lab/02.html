@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>SCREEN — Typography Exhibition, Zürich</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{background:#101010;display:grid;place-items:center;min-height:100dvh}
+  .sheet{
+    position:relative;width:min(94vw,1000px);aspect-ratio:1/1;
+    container-type:inline-size;overflow:hidden;isolation:isolate;
+    --ground:#ECECEC; --ink:#050606; --accent:#D54C34;
+    background:var(--ground);color:var(--ink);
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .micro{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-weight:400;
+    font-size:.8cqw;line-height:1.08;letter-spacing:.055em;text-transform:uppercase}
+  .top{position:absolute;left:4.4cqw;right:4.4cqw;top:4.2cqw;display:grid;
+    grid-template-columns:repeat(3,1fr)}
+  .top>div:nth-child(3){text-align:right}
+  .rule{position:absolute;left:4.4cqw;right:4.4cqw;height:1px;background:var(--ink)}
+
+  /* hero: a real variable-dot halftone rendered to canvas */
+  #ht{position:absolute;left:-2cqw;top:9cqw;width:104cqw;height:62cqw;display:block}
+
+  .accent{position:absolute;left:4.4cqw;top:41cqw;width:1.1cqw;height:21cqw;
+    background:var(--accent)}
+
+  .cap{position:absolute;left:4.4cqw;right:4.4cqw;top:70cqw;display:flex;
+    justify-content:space-between}
+  .cap span:last-child{text-align:right}
+
+  .cols{position:absolute;left:4.4cqw;right:4.4cqw;bottom:4.2cqw;
+    display:grid;grid-template-columns:repeat(4,1fr);gap:0 2.4cqw;
+    border-top:1px solid var(--ink);padding-top:1.1cqw}
+  .cols h2{font-size:1.15cqw;line-height:1.1;letter-spacing:-.005em;
+    text-transform:uppercase;margin-bottom:.6cqw}
+  .cols p{font-size:.78cqw;line-height:1.14;letter-spacing:.02em;
+    text-transform:uppercase;font-weight:400;text-align:justify}
+
+  .reg{position:absolute;width:1.2cqw;height:1.2cqw}
+  .reg.a{left:2.4cqw;top:2.4cqw;background:var(--accent)}
+  .reg.b{left:2.4cqw;top:66cqw;background:#8d8d8a}
+  .reg.c{right:2.4cqw;top:66cqw;background:var(--ink)}
+
+  .grain{position:absolute;inset:0;z-index:50;pointer-events:none;mix-blend-mode:multiply;opacity:.34;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/><feComponentTransfer><feFuncA type='linear' slope='.3'/></feComponentTransfer></filter><rect width='200' height='200' filter='url(%23n)'/></svg>");
+    background-size:200px 200px}
+</style></head>
+<body><main class="sheet">
+
+  <canvas id="ht" width="1080" height="645"></canvas>
+  <div class="accent"></div>
+
+  <div class="top micro">
+    <div>Screen / Raster / Grain<br>An exhibition on printed type</div>
+    <div>Museum für Gestaltung<br>Zürich</div>
+    <div>07.03 — 28.06.26<br>No. 04</div>
+  </div>
+  <div class="rule" style="top:9.2cqw"></div>
+
+  <div class="cap micro">
+    <span>70 years of type made by a machine that could only approximate</span>
+    <span>240 posters · 60 specimens · one working phototype setter</span>
+  </div>
+
+  <div class="cols">
+    <div><h2>What it is</h2>
+      <p>Photon, Linotron and the dot
+      that refused to become a line.
+      Every phototype headline is a
+      photograph of a letter, and
+      every photograph has grain.</p></div>
+    <div><h2>What you see</h2>
+      <p>240 posters and 60 specimens,
+      plus a setting machine running
+      every Saturday at 14:00 and
+      15:00. Touchable proofs.</p></div>
+    <div><h2>Why it matters</h2>
+      <p>The screen was the first tool
+      that made typography approximate.
+      Everything after it — bitmap,
+      laser, LCD — inherited the
+      same compromise.</p></div>
+    <div><h2>Practical</h2>
+      <p>Tue—Sun 10—17<br>Thu until 20<br>16 CHF / 9 CHF reduced<br>Free under 18<br>mgz.ch</p></div>
+  </div>
+
+  <i class="reg a"></i><i class="reg b"></i><i class="reg c"></i>
+  <div class="grain"></div>
+
+<script>
+/* --- real halftone: variable dot size, rotated screen ------------------- */
+function halftone(canvas, draw, o = {}) {
+  const { pitch = 10, ink = '#050606', angle = 45, maxR = .82, blur = 14 } = o;
+  const w = canvas.width, h = canvas.height;
+  const src = document.createElement('canvas');
+  src.width = w; src.height = h;
+  const s = src.getContext('2d');
+  s.fillStyle = '#fff'; s.fillRect(0, 0, w, h);
+  s.filter = `blur(${blur}px)`;
+  draw(s, w, h);
+  s.filter = 'none';
+  const d = s.getImageData(0, 0, w, h).data;
+
+  const c = canvas.getContext('2d');
+  c.clearRect(0, 0, w, h);
+  c.fillStyle = ink;
+  const a = angle * Math.PI / 180, cs = Math.cos(a), sn = Math.sin(a);
+  const diag = Math.hypot(w, h);
+  for (let u = -diag; u < diag; u += pitch) {
+    for (let v = -diag; v < diag; v += pitch) {
+      const x = w / 2 + u * cs - v * sn;
+      const y = h / 2 + u * sn + v * cs;
+      if (x < 0 || y < 0 || x >= w || y >= h) continue;
+      const i = (Math.floor(y) * w + Math.floor(x)) * 4;
+      const lum = (d[i] + d[i + 1] + d[i + 2]) / 765;
+      const r = (1 - lum) * pitch * maxR;
+      if (r > .4) { c.beginPath(); c.arc(x, y, r, 0, 6.2832); c.fill(); }
+    }
+  }
+}
+
+document.fonts.ready.then(() => {
+  halftone(document.getElementById('ht'), (s, w, h) => {
+    s.fillStyle = '#000';
+    s.textAlign = 'center';
+    s.textBaseline = 'middle';
+    s.font = '700 300px "Helvetica Neue", Helvetica, Arial, sans-serif';
+    // negative letter-spacing is unavailable in canvas: squeeze by scaling x
+    s.save();
+    s.translate(w / 2, h / 2);
+    s.scale(.94, 1);
+    s.fillText('SCREEN', 0, 0);
+    s.restore();
+  }, { pitch: 9, blur: 16, maxR: .86, angle: 45 });
+});
+</script>
+</main></body></html>

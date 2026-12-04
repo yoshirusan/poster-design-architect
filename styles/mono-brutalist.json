@@ -1,0 +1,238 @@
+{
+  "slug": "mono-brutalist",
+  "name": "Mono Brutalist",
+  "cluster": 0,
+  "corpus_n": 56,
+  "one_liner": "Two inks, one axis, type as architecture. Nothing decorative survives.",
+  "use_when": [
+    "culture and arts programming",
+    "manifestos and statements",
+    "single-message campaigns",
+    "gigs where the name is the design"
+  ],
+  "avoid_when": [
+    "readable multi-column copy",
+    "product photography",
+    "anything that needs warmth or softness"
+  ],
+  "measured": {
+    "whitespace_pct": 51.9,
+    "colours_median": 5.0,
+    "contrast_median": 15.55,
+    "sat_p90_median": 0.018,
+    "mono_pct": 66.1,
+    "light_ground_pct": 42.9,
+    "edge_density": 0.0789,
+    "texture": 0.795,
+    "symmetry": {
+      "h": 0.792,
+      "v": 0.8
+    },
+    "aspect": {
+      "median": 0.801,
+      "portrait": 0.625,
+      "squareish": 0.357,
+      "landscape": 0.018
+    },
+    "mass_zone": {
+      "top": 0.46,
+      "middle": 0.565,
+      "bottom": 0.461,
+      "left": 0.468,
+      "centre": 0.56,
+      "right": 0.463
+    },
+    "corpus_palette": [
+      "#030404",
+      "#EBECEC",
+      "#282929",
+      "#C6C4BE",
+      "#757375",
+      "#A38C2C"
+    ],
+    "corpus_accents": [
+      "#010304",
+      "#A28F28",
+      "#5B5C5A",
+      "#F1C39B"
+    ],
+    "mass_grid_5x7": [
+      [
+        0.321,
+        0.386,
+        0.434,
+        0.434,
+        0.429,
+        0.377,
+        0.313
+      ],
+      [
+        0.364,
+        0.567,
+        0.668,
+        0.649,
+        0.582,
+        0.522,
+        0.394
+      ],
+      [
+        0.369,
+        0.58,
+        0.646,
+        0.702,
+        0.668,
+        0.576,
+        0.414
+      ],
+      [
+        0.377,
+        0.52,
+        0.62,
+        0.672,
+        0.628,
+        0.56,
+        0.385
+      ],
+      [
+        0.342,
+        0.392,
+        0.43,
+        0.431,
+        0.413,
+        0.37,
+        0.32
+      ]
+    ]
+  },
+  "geometry": {
+    "aspect": "4:5",
+    "margin_cqw": [
+      3.5,
+      5.5
+    ],
+    "grid": {
+      "cols": 6,
+      "rows": 9
+    },
+    "align": "flush left, ragged right, never centred"
+  },
+  "colour": {
+    "ground": "#F2F2EE",
+    "ink": "#0A0A0A",
+    "accent": [
+      "#A28F28"
+    ],
+    "accent_policy": "zero accent, or exactly one. Never on body type.",
+    "max_colours": 2,
+    "contrast_target": ">= 14:1 ink-on-ground",
+    "forbidden": [
+      "gradient",
+      "box-shadow",
+      "rounded corner",
+      "opacity < 1"
+    ]
+  },
+  "type": {
+    "display": {
+      "stack": "\"Helvetica Neue\", Helvetica, Arial, sans-serif",
+      "case": "upper",
+      "weight": 700,
+      "size_cqw": [
+        11,
+        15
+      ],
+      "leading": [
+        0.82,
+        0.87
+      ],
+      "tracking": [
+        -0.028,
+        -0.018
+      ]
+    },
+    "micro": {
+      "stack": "\"Helvetica Neue\", Helvetica, Arial, sans-serif",
+      "case": "upper",
+      "weight": 700,
+      "size_cqw": [
+        0.95,
+        1.25
+      ],
+      "leading": [
+        1.05,
+        1.18
+      ],
+      "tracking": [
+        0,
+        0.01
+      ],
+      "rule": "uppercase micro type is set tight — 1.05-1.18 leading, never 1.3+. Loose micro leading is the single fastest way to make a poster look like a wireframe."
+    },
+    "scale_ratio": 13,
+    "max_chars": {
+      "display": 38,
+      "micro": 42
+    },
+    "hierarchy": "one voice at three sizes; no italics, no second family"
+  },
+  "texture": {
+    "grain": {
+      "opacity": 0.3,
+      "base_frequency": 1.15,
+      "blend": "multiply"
+    },
+    "halftone": null
+  },
+  "mass": {
+    "whitespace_pct": [
+      45,
+      58
+    ],
+    "centre_bias": "high",
+    "rule": "mass may total 45-58% of the sheet but must be split into 2-3 blocks separated by a full line-height of void"
+  },
+  "layouts": [
+    {
+      "id": "01",
+      "name": "Stacked statement",
+      "note": "3 blocks, ascending size, void at foot"
+    },
+    {
+      "id": "02",
+      "name": "Occlusion",
+      "note": "solid discs eat the tail of long lines"
+    },
+    {
+      "id": "03",
+      "name": "Cropped word",
+      "note": "one word oversized and cropped by the trim"
+    }
+  ],
+  "anti_patterns": [
+    "centred type",
+    "any illustration",
+    "two accents",
+    "curves other than a perfect circle",
+    "decorative rules"
+  ],
+  "verification": [
+    "ink coverage 42-55%",
+    "exactly 2 ink values",
+    "no element smaller than 0.9cqw except hairline rules",
+    "display leading < 0.88em"
+  ],
+  "provenance": [
+    "poster_0025.jpg",
+    "poster_0051.jpg",
+    "poster_0052.jpg",
+    "poster_0053.jpg",
+    "poster_0067.jpg",
+    "poster_0071.jpg",
+    "poster_0090.jpg",
+    "poster_0116.jpg"
+  ],
+  "matrix_type": {
+    "enabled": false,
+    "reason": "this style is built on continuous letterforms; a bitmap mark would contradict it"
+  }
+}

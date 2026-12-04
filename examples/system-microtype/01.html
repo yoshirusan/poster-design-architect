@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>MODEL COLLAPSE — Research Forum</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{background:#101010;display:grid;place-items:center;min-height:100dvh}
+  .sheet{
+    position:relative;width:min(94vw,1000px);aspect-ratio:1/1;
+    container-type:inline-size;overflow:hidden;isolation:isolate;
+    --ground:#EEEEED; --ink:#090A0A; --accent:#DF4E2E;
+    background:var(--ground);color:var(--ink);
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .micro{font-size:.78cqw;line-height:1.14;letter-spacing:.03em;
+    text-transform:uppercase;font-weight:400}
+
+  .tl{position:absolute;left:4.4cqw;top:4.2cqw;width:22cqw}
+  .tr{position:absolute;right:4.4cqw;top:4.2cqw;text-align:right}
+  .rule{position:absolute;left:4.4cqw;right:4.4cqw;height:1px;background:var(--ink)}
+
+  /* dot-matrix hero */
+  .mx{position:absolute;left:4.4cqw;top:10cqw;width:91.2cqw;display:grid;gap:0}
+  .mx i{display:block;aspect-ratio:1/1;border-radius:50%;margin:10%}
+
+  .cols{position:absolute;left:4.4cqw;right:4.4cqw;top:44cqw;
+    display:grid;grid-template-columns:repeat(4,1fr);gap:0 2.4cqw}
+  .cols h2{font-size:.72cqw;letter-spacing:.14em;text-transform:uppercase;
+    font-weight:400;padding-bottom:.6cqw;border-bottom:1px solid var(--ink);
+    margin-bottom:.8cqw}
+  .cols p{font-size:.78cqw;line-height:1.14;letter-spacing:.02em;
+    text-transform:uppercase;font-weight:400;text-align:justify}
+  .cols .num{font-size:2.6cqw;font-weight:700;line-height:1;letter-spacing:-.03em;
+    display:block;margin-bottom:.6cqw}
+
+  .foot{position:absolute;left:4.4cqw;right:4.4cqw;bottom:4.2cqw;
+    display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:0 2.4cqw;
+    border-top:1px solid var(--ink);padding-top:1cqw}
+  .foot b{display:block;font-size:1.5cqw;line-height:1.1;letter-spacing:-.01em;
+    text-transform:uppercase;margin-bottom:.5cqw}
+
+  .grain{position:absolute;inset:0;z-index:50;pointer-events:none;mix-blend-mode:multiply;opacity:.16;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/><feComponentTransfer><feFuncA type='linear' slope='0.3'/></feComponentTransfer></filter><rect width='220' height='220' filter='url(%23n)'/></svg>");
+    background-size:220px 220px}
+</style></head>
+<body><main class="sheet">
+
+  <div class="tl micro">Institute for Computational<br>Culture · Working paper 31</div>
+  <div class="tr micro">Preprint<br>04.12.2026</div>
+  <div class="rule" style="top:8.4cqw"></div>
+
+  <div class="mx" id="mx"></div>
+
+  <div class="cols">
+    <div><h2>01 · Claim</h2>
+      <p><span class="num">9/10</span>Models trained on a shifting
+      distribution degrade faster than the
+      data they were trained on. Collapse
+      is not a tail event, it is the default.</p></div>
+    <div><h2>02 · Method</h2>
+      <p>We retrained 412 small models on
+      rolling twelve-month windows and
+      measured held-out accuracy at each
+      quarterly checkpoint. Every run is
+      public.</p></div>
+    <div><h2>03 · Result</h2>
+      <p>Median accuracy fell 14.2 points
+      over three years. The fall was
+      monotonic in 87% of runs and
+      invisible in the loss curve.</p></div>
+    <div><h2>04 · Ask</h2>
+      <p>Report the date, not just the score.
+      A benchmark number without a
+      collection window is not a
+      measurement.</p></div>
+  </div>
+
+  <div class="foot">
+    <div><b>Model collapse<br>is the default</b>
+      <span class="micro">Read the full paper at<br>icc.ethz.ch/papers/31</span></div>
+    <div><b>Authors</b><span class="micro">M. Coll<br>Yusra · Hantou<br>+ 6</span></div>
+    <div><b>Cite</b><span class="micro">arXiv 2612.00441<br>CC-BY 4.0</span></div>
+  </div>
+
+  <div class="grain"></div>
+
+<script>
+const GL={
+ A:['01110','10001','10001','11111','10001','10001','10001'],
+ C:['01110','10001','10000','10000','10000','10001','01110'],
+ D:['11110','10001','10001','10001','10001','10001','11110'],
+ E:['11111','10000','10000','11110','10000','10000','11111'],
+ L:['10000','10000','10000','10000','10000','10000','11111'],
+ M:['10001','11011','10101','10101','10001','10001','10001'],
+ O:['01110','10001','10001','10001','10001','10001','01110']};
+const ink='#090A0A', paper='#EEEEED', acc='#DF4E2E';
+const hash=n=>{let h=Math.imul(n+1,2654435761)>>>0;h^=h>>>15;h=Math.imul(h,2246822519)>>>0;h^=h>>>13;return h>>>0;};
+const word='MODEL';
+const on=[];
+for(let r=0;r<7;r++)for(let i=0;i<word.length;i++){
+  const row=GL[word[i]][r];
+  for(let c=0;c<5;c++)on.push(row[c]==='1');
+  if(i<word.length-1)on.push(false);
+}
+const el=document.getElementById('mx');
+el.style.gridTemplateColumns=`repeat(${on.length/7},1fr)`;
+el.innerHTML=on.map((v,k)=>{
+  if(!v)return `<i style="background:rgba(9,10,10,.16);transform:scale(.2)"></i>`;
+  const h=hash(k+3);
+  const s = h%9===0  ? `background:radial-gradient(circle,${paper} 0 27%,${ink} 31%)`
+          : h%13===0 ? `background:${acc}`
+          : `background:${ink}`;
+  return `<i style="${s}"></i>`;
+}).join('');
+</script>
+</main></body></html>

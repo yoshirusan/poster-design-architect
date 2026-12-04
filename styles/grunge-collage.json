@@ -1,0 +1,242 @@
+{
+  "slug": "grunge-collage",
+  "name": "Grunge Collage",
+  "cluster": 7,
+  "corpus_n": 92,
+  "one_liner": "Damaged surfaces, torn edges, ink that has been photocopied too often.",
+  "use_when": [
+    "punk, hardcore and noise",
+    "underground film",
+    "protest and activism",
+    "zine and print-fair promotion"
+  ],
+  "avoid_when": [
+    "corporate or medical",
+    "clean product photography",
+    "audiences needing high legibility"
+  ],
+  "measured": {
+    "whitespace_pct": 47.1,
+    "colours_median": 6.0,
+    "contrast_median": 4.99,
+    "sat_p90_median": 0.308,
+    "mono_pct": 39.1,
+    "light_ground_pct": 42.4,
+    "edge_density": 0.1006,
+    "texture": 0.749,
+    "symmetry": {
+      "h": 0.751,
+      "v": 0.743
+    },
+    "aspect": {
+      "median": 0.801,
+      "portrait": 0.674,
+      "squareish": 0.304,
+      "landscape": 0.022
+    },
+    "mass_zone": {
+      "top": 0.511,
+      "middle": 0.586,
+      "bottom": 0.518,
+      "left": 0.52,
+      "centre": 0.616,
+      "right": 0.507
+    },
+    "corpus_palette": [
+      "#08080A",
+      "#EEEEED",
+      "#BEBDBA",
+      "#3D3A3B",
+      "#6C7688",
+      "#DD7554"
+    ],
+    "corpus_accents": [
+      "#060609",
+      "#D5876B",
+      "#493F41",
+      "#3C71C1"
+    ],
+    "mass_grid_5x7": [
+      [
+        0.386,
+        0.528,
+        0.535,
+        0.519,
+        0.531,
+        0.479,
+        0.364
+      ],
+      [
+        0.36,
+        0.572,
+        0.633,
+        0.633,
+        0.656,
+        0.583,
+        0.37
+      ],
+      [
+        0.392,
+        0.626,
+        0.69,
+        0.703,
+        0.704,
+        0.618,
+        0.373
+      ],
+      [
+        0.378,
+        0.613,
+        0.675,
+        0.693,
+        0.659,
+        0.588,
+        0.348
+      ],
+      [
+        0.38,
+        0.506,
+        0.53,
+        0.551,
+        0.527,
+        0.463,
+        0.342
+      ]
+    ]
+  },
+  "geometry": {
+    "aspect": "4:5",
+    "margin_cqw": [
+      2,
+      5
+    ],
+    "grid": {
+      "cols": 6,
+      "rows": 8
+    },
+    "align": "deliberately off-grid; nothing may align perfectly"
+  },
+  "colour": {
+    "ground": "#EEEEED",
+    "ink": "#08080A",
+    "accent": [
+      "#D5876B",
+      "#3C71C1"
+    ],
+    "accent_policy": "1-2 accents used as damaged patches, not as type colour",
+    "max_colours": 3,
+    "contrast_target": "3.5:1 - 5.5:1",
+    "forbidden": [
+      "gradient that looks digital",
+      "crisp vector edges",
+      "more than 3 colours"
+    ]
+  },
+  "type": {
+    "display": {
+      "stack": "\"Helvetica Neue\", Helvetica, Arial, sans-serif",
+      "case": "upper",
+      "weight": 700,
+      "size_cqw": [
+        9,
+        14
+      ],
+      "leading": [
+        0.84,
+        0.92
+      ],
+      "tracking": [
+        -0.03,
+        -0.01
+      ]
+    },
+    "micro": {
+      "stack": "ui-monospace, \"SF Mono\", Menlo, Consolas, monospace",
+      "case": "upper",
+      "weight": 400,
+      "size_cqw": [
+        0.9,
+        1.2
+      ],
+      "leading": [
+        1.05,
+        1.18
+      ],
+      "tracking": [
+        0.01,
+        0.04
+      ],
+      "rule": "uppercase micro type is set tight — 1.05-1.18 leading, never 1.3+. Loose micro leading is the single fastest way to make a poster look like a wireframe."
+    },
+    "scale_ratio": 10,
+    "max_chars": {
+      "display": 22,
+      "micro": 30
+    },
+    "hierarchy": "one heavy word, one long thin line, one caption"
+  },
+  "texture": {
+    "grain": {
+      "opacity": 0.55,
+      "base_frequency": 0.75,
+      "blend": "multiply"
+    },
+    "distress": "feTurbulence displacement + a second coarse turbulence as a mask",
+    "scanlines": "repeating-linear-gradient 1px ink at 8-14% alpha, 0.35cqw pitch",
+    "halftone": {
+      "enabled": true,
+      "pitch_cqw": 0.5,
+      "radius_cqw": 0.2
+    }
+  },
+  "mass": {
+    "whitespace_pct": [
+      40,
+      52
+    ],
+    "centre_bias": "flat",
+    "rule": "damage must read as texture, never as a gradient"
+  },
+  "layouts": [
+    {
+      "id": "01",
+      "name": "Duotone block + torn type",
+      "note": "one distressed field, type overlapping"
+    },
+    {
+      "id": "02",
+      "name": "Scan column",
+      "note": "a vertical strip of degraded copy"
+    },
+    {
+      "id": "03",
+      "name": "Diagonal collage",
+      "note": "three patches rotated off-axis"
+    }
+  ],
+  "anti_patterns": [
+    "perfect alignment",
+    "pastel palettes",
+    "clean white ground",
+    "a single undamaged element"
+  ],
+  "verification": [
+    "every field carries visible texture",
+    "at least one element breaks the grid",
+    "no pure #FFFFFF anywhere"
+  ],
+  "provenance": [
+    "poster_0001.jpg",
+    "poster_0009.jpg",
+    "poster_0011.jpg",
+    "poster_0021.jpg",
+    "poster_0030.jpg",
+    "poster_0032.jpg",
+    "poster_0040.jpg",
+    "poster_0042.jpg"
+  ],
+  "matrix_type": {
+    "enabled": false,
+    "reason": "this style is built on continuous letterforms; a bitmap mark would contradict it"
+  }
+}

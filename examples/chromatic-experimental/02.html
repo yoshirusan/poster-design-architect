@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>APERTURE 07 — Game launch</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{background:#101010;display:grid;place-items:center;min-height:100dvh}
+  .sheet{
+    position:relative;width:min(94vw,1000px);aspect-ratio:1/1;
+    container-type:inline-size;overflow:hidden;isolation:isolate;
+    --ground:#08090A; --ink:#ECECEA; --a:#D35338; --b:#E0BC65; --c:#2C716E;
+    background:radial-gradient(120% 100% at 50% 46%,#12161A 0%,#08090A 62%);
+    color:var(--ink);
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:700;
+    -webkit-font-smoothing:antialiased;
+  }
+  /* concentric aperture — hard rings, no gradient */
+  .ap{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);
+    width:74cqw;height:74cqw;z-index:2}
+  .ap i{position:absolute;inset:0;border-radius:50%;display:block}
+  .ap i:nth-child(1){border:.9cqw solid var(--a);opacity:.92}
+  .ap i:nth-child(2){inset:6.5cqw;border:.66cqw solid var(--b);opacity:.82;
+    box-shadow:0 0 3.4cqw rgba(224,188,101,.55) inset}
+  .ap i:nth-child(3){inset:13cqw;border:.44cqw solid var(--c);opacity:.85}
+  .ap i:nth-child(4){inset:19.5cqw;border:.3cqw solid rgba(236,236,234,.5)}
+  .ap i:nth-child(5){inset:26cqw;border:.18cqw solid rgba(236,236,234,.3)}
+  .ap i:nth-child(6){inset:33cqw;background:radial-gradient(circle at 42% 36%,#F6F8FA,#8B98A6 62%,#3B444C);
+    filter:blur(.14cqw)}
+
+  .micro{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-weight:400;
+    font-size:.8cqw;line-height:1.1;letter-spacing:.09em;text-transform:uppercase}
+  .tl{position:absolute;left:4.4cqw;top:4.2cqw;z-index:8}
+  .tr{position:absolute;right:4.4cqw;top:4.2cqw;z-index:8;text-align:right}
+
+  h1{position:absolute;left:0;right:0;top:6.6cqw;z-index:8;text-align:center;
+    font-size:9.4cqw;line-height:.9;letter-spacing:-.04em;text-transform:uppercase;
+    background:linear-gradient(100deg,#FFF,#B4C0CB 20%,#FFF 34%,#6E7B88 52%,#EAF0F4 68%,#FFF 84%,#A9B6C1);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 .16cqw .3cqw rgba(0,0,0,.75))}
+
+  .tl2{position:absolute;left:0;right:0;bottom:12.6cqw;z-index:8;text-align:center}
+  .tl2 b{display:block;font-size:2.7cqw;line-height:1;letter-spacing:.02em;
+    text-transform:uppercase;margin-bottom:.9cqw}
+  .tl2 span{font-family:ui-monospace,monospace;font-weight:400;font-size:.82cqw;
+    letter-spacing:.12em;text-transform:uppercase;opacity:.72}
+
+  .foot{position:absolute;left:4.4cqw;right:4.4cqw;bottom:4.2cqw;z-index:8;
+    display:flex;justify-content:space-between;align-items:flex-end;
+    border-top:1px solid rgba(236,236,234,.28);padding-top:1.1cqw}
+  .foot dl{display:flex;gap:3.2cqw}
+  .foot dt{font-family:ui-monospace,monospace;font-size:.72cqw;letter-spacing:.14em;
+    text-transform:uppercase;opacity:.55;margin-bottom:.4cqw}
+  .foot dd{font-size:1.25cqw;letter-spacing:-.005em}
+  .price{text-align:right}
+  .price b{display:block;font-size:3.2cqw;line-height:.95;letter-spacing:-.03em}
+  .price span{font-family:ui-monospace,monospace;font-size:.72cqw;letter-spacing:.14em;
+    text-transform:uppercase;opacity:.6;display:block;margin-top:.5cqw}
+
+  .grain{position:absolute;inset:0;z-index:50;pointer-events:none;
+    mix-blend-mode:overlay;opacity:.26;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1.3' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/><feComponentTransfer><feFuncA type='linear' slope='0.3'/></feComponentTransfer></filter><rect width='220' height='220' filter='url(%23n)'/></svg>");
+    background-size:220px 220px}
+</style></head>
+<body><main class="sheet">
+
+  <div class="ap"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+  <div class="tl micro">Aperture<br>Chapter 07</div>
+  <div class="tr micro">Studio Halo<br>Rebuild engine</div>
+
+  <h1>Aperture</h1>
+
+  <div class="tl2">
+    <b>Light is the only weapon</b>
+    <span>First-person · Single player · 14 worlds</span>
+  </div>
+
+  <div class="foot">
+    <dl>
+      <div><dt>Release</dt><dd>17.10.2026</dd></div>
+      <div><dt>Platform</dt><dd>PC · PS5 · XSX</dd></div>
+      <div><dt>Length</dt><dd>12—16 h</dd></div>
+    </dl>
+    <div class="price"><b>€ 59</b><span>Pre-load 15.10</span></div>
+  </div>
+
+  <div class="grain"></div>
+</main></body></html>

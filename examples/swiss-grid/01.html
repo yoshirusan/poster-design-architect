@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Form Follows Care — Kunsthalle Basel</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{background:#101010;display:grid;place-items:center;min-height:100dvh}
+  .sheet{
+    position:relative;width:min(94vw,1000px);aspect-ratio:1/1;
+    container-type:inline-size;overflow:hidden;isolation:isolate;
+    --ground:#F0F0EF; --ink:#040506; --accent:#3F759C;
+    background:var(--ground);color:var(--ink);
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .grid{position:absolute;inset:0;display:grid;
+    grid-template-columns:repeat(12,1fr);
+    grid-template-rows:repeat(12,1fr);
+    padding:5.5cqw 5.5cqw 5cqw;gap:0 1.1cqw}
+
+  .field{grid-column:8 / span 5;grid-row:1 / span 9;background:var(--accent)}
+
+  .name{grid-column:1 / span 6;grid-row:1;
+    font-size:0.95cqw;letter-spacing:.11em;text-transform:uppercase;font-weight:400;
+    padding-top:.2cqw}
+
+  h1{grid-column:1 / span 7;grid-row:2 / span 4;
+    font-size:7.4cqw;line-height:.97;letter-spacing:-.022em;font-weight:700;
+    margin-left:-.2cqw;align-self:start}
+  h1 em{font-style:normal;font-weight:400}
+
+  .deck{grid-column:1 / span 6;grid-row:6 / span 2;
+    font-size:1.5cqw;line-height:1.34;letter-spacing:-.004em;font-weight:400;
+    max-width:31ch;align-self:start}
+
+  .dates{grid-column:1 / span 3;grid-row:9 / span 2;
+    font-size:1.5cqw;line-height:1.32;font-weight:700}
+  .room{grid-column:4 / span 4;grid-row:9 / span 2;
+    font-size:0.95cqw;line-height:1.55;letter-spacing:.03em;text-transform:uppercase;
+    font-weight:400}
+
+  .foot{grid-column:1 / span 12;grid-row:12;
+    display:flex;justify-content:space-between;align-items:end;
+    font-size:0.95cqw;letter-spacing:.05em;text-transform:uppercase;font-weight:400;
+    border-top:1px solid var(--ink);padding-top:.9cqw}
+
+  .caption{grid-column:8 / span 5;grid-row:10 / span 2;
+    font-size:0.85cqw;line-height:1.55;letter-spacing:.02em;font-weight:400;
+    padding-right:1cqw}
+
+  .grain{position:absolute;inset:0;z-index:50;pointer-events:none;mix-blend-mode:multiply;opacity:.14;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/><feComponentTransfer><feFuncA type='linear' slope='0.3'/></feComponentTransfer></filter><rect width='220' height='220' filter='url(%23n)'/></svg>");
+    background-size:220px 220px}
+</style></head>
+<body><main class="sheet">
+  <div class="grid">
+    <div class="field"></div>
+
+    <div class="name">Kunsthalle Basel<br>Ausstellung 02</div>
+
+    <h1>Form<br>follows<br><em>care</em></h1>
+
+    <div class="deck">Twelve architects on the ethics of maintenance,
+      repair and the buildings that outlive their authors.</div>
+
+    <div class="dates">14.02<br>— 31.05<br>2026</div>
+    <div class="room">Oberlichtsaal<br>Steinenberg 7<br>Tue—Sun 11—18<br>Thu until 21</div>
+
+    <div class="caption">With Ana Ferreira, Brik &amp; Sela, Mireia Coll,
+      Ensemble Pinhal, Hantou and six others. A companion reader is
+      published by Chão Editora.</div>
+
+    <div class="foot"><span>kunsthallebasel.ch</span><span>CHF 16 / 11 / free under 18</span></div>
+  </div>
+  <div class="grain"></div>
+</main></body></html>

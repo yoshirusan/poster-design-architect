@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>AGAINST THE CLOCK — Essay Poster</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{background:#101010;display:grid;place-items:center;min-height:100dvh}
+  .sheet{
+    position:relative;width:min(94vw,1000px);aspect-ratio:1/1;
+    container-type:inline-size;overflow:hidden;isolation:isolate;
+    --ground:#EEEEED; --ink:#090A0A; --accent:#DF4E2E;
+    background:var(--ground);color:var(--ink);
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .micro{font-size:.76cqw;line-height:1.13;letter-spacing:.03em;
+    text-transform:uppercase;font-weight:400}
+
+  /* micro type hugging two edges — the void does the work */
+  .spineL{position:absolute;left:3.6cqw;top:6cqw;bottom:6cqw;width:17cqw}
+  .spineL p{text-align:justify}
+  .spineL p+p{margin-top:1.4cqw}
+  .spineR{position:absolute;right:3.6cqw;top:6cqw;width:16cqw;text-align:right}
+  .spineR .stack{margin-bottom:1.6cqw}
+  .tl{position:absolute;left:3.6cqw;top:3.4cqw}
+  .br{position:absolute;right:3.6cqw;bottom:3.4cqw;text-align:right}
+
+  h1{position:absolute;left:50%;transform:translateX(-50%);top:25cqw;
+    text-align:center;font-size:15cqw;line-height:.8;letter-spacing:-.05em;
+    text-transform:uppercase;white-space:nowrap}
+  h1 em{font-style:normal;color:var(--accent)}
+
+  .quote{position:absolute;left:50%;transform:translateX(-50%);top:47cqw;
+    width:48cqw;text-align:center}
+  .quote p{font-size:2.1cqw;line-height:1.14;letter-spacing:-.018em;
+    text-transform:uppercase;font-weight:700}
+  .quote span{font-size:.76cqw;line-height:1.2;letter-spacing:.1em;
+    text-transform:uppercase;font-weight:400;display:block;margin-top:1.2cqw;
+    opacity:.6}
+
+  .bar{position:absolute;left:50%;transform:translateX(-50%);top:60cqw;
+    width:44cqw;height:1px;background:var(--ink)}
+  .bar2{position:absolute;left:50%;transform:translateX(-50%);top:60.4cqw;
+    width:18cqw;height:1px;background:var(--accent)}
+
+  .col{position:absolute;left:24cqw;right:24cqw;top:64cqw;
+    columns:3;column-gap:2.4cqw}
+  .col p{font-size:.78cqw;line-height:1.15;letter-spacing:.02em;
+    text-transform:uppercase;font-weight:400;text-align:justify;
+    break-inside:avoid;margin-bottom:1cqw}
+
+  .grain{position:absolute;inset:0;z-index:50;pointer-events:none;mix-blend-mode:multiply;opacity:.16;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/><feComponentTransfer><feFuncA type='linear' slope='0.3'/></feComponentTransfer></filter><rect width='220' height='220' filter='url(%23n)'/></svg>");
+    background-size:220px 220px}
+</style></head>
+<body><main class="sheet">
+
+  <div class="tl micro">Essay · 06</div>
+
+  <div class="spineL micro">
+    <p>The clock was never a
+      measurement. It was an
+      agreement between people
+      who owned the day and
+      people who worked it.</p>
+    <p>When the agreement
+      changed, nobody
+      rewrote the clock. We
+      simply stopped being
+      able to read it.</p>
+    <p>What follows is a list of
+      eleven things that got
+      faster and four that did
+      not, and what that gap
+      now costs.</p>
+  </div>
+
+  <h1>Against<br>the <em>clock</em></h1>
+
+  <div class="quote">
+    <p>“We did not run out of time.<br>We gave it away, in<br>fifteen-minute pieces.”</p>
+    <span>Mireia Coll · afterword</span>
+  </div>
+
+  <div class="bar"></div>
+  <div class="bar2"></div>
+
+  <div class="col micro">
+    <p>The first thing to go was the
+      long meeting. It did not
+      disappear; it shattered into
+      eleven calls that each began
+      with a recap and ended
+      without a decision. The total
+      hours rose by a third. Nobody
+      could point at when.</p>
+    <p>The second was the walk
+      between buildings. It used to
+      be dead time, which is to say
+      it was thinking. Now it is
+      audio, and the thinking has to
+      happen somewhere else, so it
+      does not happen.</p>
+    <p>The third was the ability to be
+      early. Arriving early was
+      once a form of respect. Now it
+      is a scheduling error, and the
+      calendar will punish it by
+      filling the gap for you.</p>
+    <p>None of these were decisions.
+      Each was a default, and
+      defaults are how a city
+      changes shape without
+      anyone voting.</p>
+  </div>
+
+  <div class="spineR micro">
+    <div class="stack">Read in<br>9 minutes</div>
+    <div class="stack">With a response<br>by Yusra</div>
+    <div class="stack">Set in Helvetica<br>and set too tight<br>on purpose</div>
+  </div>
+
+  <div class="br micro">Essay series · No. 06<br>chão.pt/essays</div>
+
+  <div class="grain"></div>
+</main></body></html>

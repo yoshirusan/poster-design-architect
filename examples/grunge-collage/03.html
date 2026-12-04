@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>NOT FOR SALE — Housing Action</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{background:#101010;display:grid;place-items:center;min-height:100dvh}
+  .sheet{
+    position:relative;width:min(94vw,1000px);aspect-ratio:4/5;
+    container-type:inline-size;overflow:hidden;isolation:isolate;
+    --ground:#EEEEED; --ink:#08080A; --a:#D5876B; --b:#3C71C1;
+    background:var(--ground);color:var(--ink);
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:700;
+    -webkit-font-smoothing:antialiased;
+  }
+  .micro{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-weight:400;
+    font-size:.78cqw;line-height:1.14;letter-spacing:.08em;text-transform:uppercase}
+
+  /* three patches, rotated off-axis — nothing aligns */
+  .pt{position:absolute;mix-blend-mode:multiply;filter:url(#rough)}
+  .pt1{left:-8cqw;top:8cqw;width:62cqw;height:40cqw;background:var(--a);
+    clip-path:polygon(2% 6%,96% 0,100% 92%,5% 100%);transform:rotate(-4.5deg)}
+  .pt2{right:-10cqw;top:30cqw;width:56cqw;height:36cqw;background:var(--b);
+    clip-path:polygon(0 8%,94% 0,100% 94%,4% 100%);transform:rotate(6deg)}
+  .pt3{left:12cqw;bottom:-6cqw;width:70cqw;height:30cqw;background:var(--a);
+    clip-path:polygon(4% 0,100% 12%,94% 100%,0 88%);transform:rotate(-2deg);opacity:.72}
+
+  h1{position:absolute;left:2.6cqw;top:11cqw;z-index:6;
+    font-size:14cqw;line-height:.82;letter-spacing:-.05em;text-transform:uppercase;
+    filter:url(#rough)}
+  h1 span{display:block;mix-blend-mode:difference;color:#EEEEED}
+  h1 span:nth-child(2){margin-left:8cqw;font-size:11cqw}
+
+  .sub{position:absolute;left:4cqw;top:44cqw;z-index:7;width:52cqw;
+    font-size:1.6cqw;line-height:1.26;font-weight:400;letter-spacing:-.01em;
+    transform:rotate(-1.5deg);filter:url(#rough)}
+
+  .tl{position:absolute;left:4cqw;top:3.4cqw;z-index:8}
+  .tr{position:absolute;right:4cqw;top:3.4cqw;z-index:8;text-align:right}
+
+  .demands{position:absolute;left:4cqw;right:4cqw;top:60cqw;z-index:8;
+    display:grid;grid-template-columns:1fr 1fr;gap:1cqw 3cqw}
+  .demands div{border-top:1.5px solid var(--ink);padding-top:.7cqw;font-size:1.2cqw;
+    line-height:1.16;text-transform:uppercase;letter-spacing:-.005em;
+    filter:url(#rough)}
+
+  .foot{position:absolute;left:4cqw;right:4cqw;bottom:3.4cqw;z-index:8;
+    display:flex;justify-content:space-between;align-items:flex-end}
+  .foot b{display:block;font-size:2.4cqw;line-height:1;letter-spacing:-.03em;
+    text-transform:uppercase;filter:url(#rough)}
+
+  .scan{position:absolute;inset:0;z-index:20;pointer-events:none;
+    background:repeating-linear-gradient(0deg,rgba(8,8,10,.10) 0 1px,transparent 1px .36cqw);
+    mix-blend-mode:multiply}
+  .grain{position:absolute;inset:0;z-index:50;pointer-events:none;mix-blend-mode:multiply;opacity:.55;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/><feComponentTransfer><feFuncA type='linear' slope='0.3'/></feComponentTransfer></filter><rect width='200' height='200' filter='url(%23n)'/></svg>");
+    background-size:200px 200px}
+</style></head>
+<body><main class="sheet">
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="3" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="5.5"/></filter>
+  </svg>
+
+  <div class="pt pt1"></div>
+  <div class="pt pt2"></div>
+  <div class="pt pt3"></div>
+
+  <h1><span>Not</span><span>for sale</span></h1>
+  <div class="sub">Eleven buildings in this district are empty.
+    Four thousand people are on a waiting list. Those two facts
+    are not unrelated.</div>
+
+  <div class="tl micro">Housing Action<br>Kreis 4</div>
+  <div class="tr micro">Assembly<br>Fri 05.12.26 · 18:00</div>
+
+  <div class="demands">
+    <div>No demolition<br>without replacement</div>
+    <div>Empty units<br>into the register</div>
+    <div>Rent cap at<br>a third of income</div>
+    <div>Tenants on<br>every board</div>
+  </div>
+
+  <div class="foot micro">
+    <span>Bürgerhaus · Hohlstrasse 67<br>Open to anyone who pays rent</span>
+    <span style="text-align:right"><b>Bring the key<br>you were given</b></span>
+  </div>
+
+  <div class="scan"></div>
+  <div class="grain"></div>
+</main></body></html>

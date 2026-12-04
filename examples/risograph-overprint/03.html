@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Second Shift — Warehouse Night</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{background:#101010;display:grid;place-items:center;min-height:100dvh}
+  .sheet{
+    position:relative;width:min(96vw,1080px);aspect-ratio:4/5;
+    container-type:inline-size;overflow:hidden;isolation:isolate;
+    --ground:#E6E4DF; --ink:#151515;
+    --red:#DB533E; --slate:#4B637C; --khaki:#BEB482;
+    background:var(--ground);color:var(--ink);
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:700;
+    -webkit-font-smoothing:antialiased;
+  }
+  .plate{position:absolute;mix-blend-mode:multiply}
+  /* one big flat form, the only picture on the sheet */
+  .form{left:-4cqw;top:34cqw;width:74cqw;height:44cqw;background:var(--red);
+    clip-path:polygon(0 34%,42% 0,100% 22%,100% 100%,0 100%);
+    z-index:2}
+  .band{left:0;top:0;width:100%;height:13cqw;background:var(--khaki);
+    clip-path:polygon(0 0,100% 0,100% 58%,0 100%);z-index:2}
+  .edge{right:0;top:40cqw;width:26cqw;height:52cqw;background:var(--slate);
+    clip-path:polygon(34% 0,100% 0,100% 100%,0 100%);z-index:3}
+
+  .top{position:absolute;left:4cqw;top:3.6cqw;right:4cqw;z-index:6;display:flex;
+    justify-content:space-between;font-size:1.1cqw;letter-spacing:.1em;text-transform:uppercase}
+
+  /* wall of type */
+  .wall{position:absolute;left:4cqw;top:14cqw;width:56cqw;z-index:6}
+  .wall h1{font-size:8.6cqw;line-height:.9;letter-spacing:-.035em;text-transform:uppercase;
+    margin-left:-.22cqw}
+  .wall h1 span{display:block}
+  .wall .rule{height:1px;background:var(--ink);margin:2.2cqw 0 1.8cqw}
+  .acts{columns:2;column-gap:2.6cqw;font-size:1.42cqw;line-height:1.38;
+    text-transform:uppercase;letter-spacing:-.005em}
+  .acts p{break-inside:avoid;margin-bottom:.35cqw}
+  .acts p.m{font-weight:400;font-size:1.1cqw;letter-spacing:.03em}
+
+  .side{position:absolute;right:4cqw;top:58cqw;width:22cqw;z-index:6;text-align:right}
+  .side b{display:block;font-size:2.6cqw;line-height:1;letter-spacing:-.02em;
+    text-transform:uppercase;margin-bottom:1.4cqw}
+  .side p{font-size:1.1cqw;line-height:1.44;letter-spacing:.045em;
+    text-transform:uppercase;font-weight:400}
+
+  .foot{position:absolute;left:4cqw;bottom:4cqw;right:4cqw;z-index:6;display:flex;
+    justify-content:space-between;align-items:flex-end;font-size:1.1cqw;
+    letter-spacing:.06em;text-transform:uppercase;line-height:1.36}
+  .foot b{font-size:2.2cqw;letter-spacing:-.015em;line-height:1;display:block}
+
+  .grain{position:absolute;inset:0;z-index:50;pointer-events:none;mix-blend-mode:multiply;opacity:.45;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/><feComponentTransfer><feFuncA type='linear' slope='0.3'/></feComponentTransfer></filter><rect width='200' height='200' filter='url(%23n)'/></svg>");
+    background-size:200px 200px}
+</style></head>
+<body><main class="sheet">
+
+  <div class="plate band"></div>
+  <div class="plate form"></div>
+  <div class="plate edge"></div>
+
+  <div class="top"><span>Second Shift</span><span>Warehouse · Unit 4 · Rotterdam</span></div>
+
+  <div class="wall">
+    <h1><span>Second</span><span>Shift</span></h1>
+    <div class="rule"></div>
+    <div class="acts">
+      <p>Yusra</p><p>Hantou</p><p>Brik &amp; Sela</p><p>Ovnis do Sul</p>
+      <p>Mireia Coll</p><p>Ensemble Pinhal</p><p>Nadia Rask</p><p>Ostroga</p>
+      <p class="m">Doors 22:00 — 06:00</p><p class="m">Strictly no photo</p>
+      <p class="m">Cash bar</p><p class="m">18+</p>
+    </div>
+  </div>
+
+  <div class="side">
+    <b>Fri<br>08.05</b>
+    <p>Two rooms<br>One yard<br>Capacity 400</p>
+  </div>
+
+  <div class="foot">
+    <div><b>€ 18</b>Pre-sale only<br>secondshift.nl</div>
+    <div>Unit 4, Keileweg 2<br>3029 BR Rotterdam</div>
+  </div>
+
+  <div class="grain"></div>
+</main></body></html>

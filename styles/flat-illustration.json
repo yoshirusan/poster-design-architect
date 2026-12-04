@@ -1,0 +1,241 @@
+{
+  "slug": "flat-illustration",
+  "name": "Flat Illustration",
+  "cluster": 11,
+  "corpus_n": 75,
+  "one_liner": "A drawn subject, held by a warm ground and a small block of type.",
+  "use_when": [
+    "books and publishing",
+    "food, drink and hospitality",
+    "theatre and dance",
+    "gallery programming with a human subject"
+  ],
+  "avoid_when": [
+    "industrial or technical content",
+    "data-heavy posters",
+    "anything requiring speed of reading"
+  ],
+  "measured": {
+    "whitespace_pct": 51.3,
+    "colours_median": 5.0,
+    "contrast_median": 3.95,
+    "sat_p90_median": 0.604,
+    "mono_pct": 14.7,
+    "light_ground_pct": 52.0,
+    "edge_density": 0.0828,
+    "texture": 0.75,
+    "symmetry": {
+      "h": 0.83,
+      "v": 0.811
+    },
+    "aspect": {
+      "median": 0.818,
+      "portrait": 0.507,
+      "squareish": 0.493,
+      "landscape": 0.0
+    },
+    "mass_zone": {
+      "top": 0.467,
+      "middle": 0.553,
+      "bottom": 0.473,
+      "left": 0.451,
+      "centre": 0.641,
+      "right": 0.47
+    },
+    "corpus_palette": [
+      "#E9EAE5",
+      "#0A0B0C",
+      "#CABEB4",
+      "#3E4442",
+      "#D76B3E",
+      "#6C878E"
+    ],
+    "corpus_accents": [
+      "#090A0C",
+      "#47696B",
+      "#D6B68A",
+      "#D5513A"
+    ],
+    "mass_grid_5x7": [
+      [
+        0.227,
+        0.399,
+        0.491,
+        0.479,
+        0.488,
+        0.402,
+        0.237
+      ],
+      [
+        0.227,
+        0.541,
+        0.745,
+        0.726,
+        0.731,
+        0.562,
+        0.288
+      ],
+      [
+        0.23,
+        0.555,
+        0.747,
+        0.751,
+        0.734,
+        0.577,
+        0.276
+      ],
+      [
+        0.211,
+        0.514,
+        0.681,
+        0.722,
+        0.701,
+        0.546,
+        0.246
+      ],
+      [
+        0.233,
+        0.43,
+        0.529,
+        0.55,
+        0.536,
+        0.463,
+        0.266
+      ]
+    ]
+  },
+  "geometry": {
+    "aspect": "4:5",
+    "margin_cqw": [
+      6,
+      9
+    ],
+    "grid": {
+      "cols": 6,
+      "rows": 8
+    },
+    "align": "optically centred subject, type anchored to one corner"
+  },
+  "colour": {
+    "ground": "#E9EAE5",
+    "ink": "#0A0B0C",
+    "accent": [
+      "#D6B68A",
+      "#47696B",
+      "#D5513A"
+    ],
+    "accent_policy": "2-3 accents inside the illustration only; type stays ink",
+    "max_colours": 4,
+    "contrast_target": "3.5:1 - 4.5:1",
+    "forbidden": [
+      "photographic realism",
+      "gradient",
+      "hard geometric type"
+    ]
+  },
+  "type": {
+    "display": {
+      "stack": "\"Helvetica Neue\", Helvetica, Arial, sans-serif",
+      "case": "upper",
+      "weight": 700,
+      "size_cqw": [
+        3.5,
+        6
+      ],
+      "leading": [
+        1.0,
+        1.1
+      ],
+      "tracking": [
+        -0.01,
+        0.01
+      ]
+    },
+    "micro": {
+      "stack": "\"Helvetica Neue\", Helvetica, Arial, sans-serif",
+      "case": "upper",
+      "weight": 400,
+      "size_cqw": [
+        0.75,
+        1.0
+      ],
+      "leading": [
+        1.05,
+        1.18
+      ],
+      "tracking": [
+        0.02,
+        0.06
+      ],
+      "rule": "uppercase micro type is set tight — 1.05-1.18 leading, never 1.3+. Loose micro leading is the single fastest way to make a poster look like a wireframe."
+    },
+    "scale_ratio": 5,
+    "max_chars": {
+      "display": 24,
+      "micro": 40
+    },
+    "hierarchy": "small display, illustration does the talking"
+  },
+  "texture": {
+    "grain": {
+      "opacity": 0.14,
+      "base_frequency": 1.2,
+      "blend": "multiply"
+    },
+    "halftone": {
+      "enabled": false
+    },
+    "edge": "shapes are filled flat with a 0 crisp stroke; no shadows"
+  },
+  "mass": {
+    "whitespace_pct": [
+      47,
+      56
+    ],
+    "centre_bias": "centre 0.64",
+    "rule": "the illustration is a single mass of 30-45% of the sheet"
+  },
+  "layouts": [
+    {
+      "id": "01",
+      "name": "Centred subject",
+      "note": "drawn form centred, type above and below"
+    },
+    {
+      "id": "02",
+      "name": "Full-bleed character",
+      "note": "subject cropped by the trim, title plate"
+    },
+    {
+      "id": "03",
+      "name": "Botanical frame",
+      "note": "foliage anchoring type to the edge"
+    }
+  ],
+  "anti_patterns": [
+    "gradients",
+    "realistic shading",
+    "hard-edged geometric type",
+    "photographic texture",
+    "more than 3 illustration colours"
+  ],
+  "verification": [
+    "illustration occupies 30-45% of the sheet",
+    "no gradient anywhere",
+    "type block sits in one corner only"
+  ],
+  "provenance": [
+    "poster_0002.jpg",
+    "poster_0003.jpg",
+    "poster_0007.jpg",
+    "poster_0014.jpg",
+    "poster_0015.jpg",
+    "poster_0018.jpg",
+    "poster_0024.jpg",
+    "poster_0057.jpg"
+  ],
+  "matrix_type": {
+    "enabled": false,
+    "reason": "this style is built on continuous letterforms; a bitmap mark would contradict it"
+  }
+}

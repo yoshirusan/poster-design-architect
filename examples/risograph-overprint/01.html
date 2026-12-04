@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Static Bloom — Festival, Lisbon</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{background:#101010;display:grid;place-items:center;min-height:100dvh}
+  .sheet{
+    position:relative;width:min(96vw,1080px);aspect-ratio:4/5;
+    container-type:inline-size;overflow:hidden;isolation:isolate;
+    --ground:#E6E4DF; --ink:#151515;
+    --red:#DB533E; --slate:#4B637C; --khaki:#BEB482;
+    background:var(--ground);color:var(--ink);
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:700;
+    -webkit-font-smoothing:antialiased;
+  }
+  .plate{position:absolute;mix-blend-mode:multiply}
+  .p1{left:0;top:0;width:100%;height:38cqw;background:var(--khaki);
+      clip-path:polygon(0 0,100% 0,100% 62%,0 100%)}
+  .p2{left:52cqw;top:46cqw;width:48cqw;height:54cqw;background:var(--slate);
+      clip-path:polygon(22% 0,100% 0,100% 100%,0 100%)}
+  .p3{left:-8cqw;top:66cqw;width:34cqw;height:34cqw;background:var(--red);
+      clip-path:circle(50% at 50% 50%)}
+
+  .mast{position:absolute;top:4cqw;left:4cqw;right:4cqw;z-index:5}
+  .mast h1{font-size:9cqw;line-height:.9;letter-spacing:-.03em;text-transform:uppercase;
+    margin-left:-.24cqw}
+  .mast .sub{display:flex;justify-content:space-between;margin-top:1.4cqw;
+    font-size:1.15cqw;letter-spacing:.075em;text-transform:uppercase;font-weight:400}
+
+  .grid{position:absolute;top:30cqw;left:4cqw;right:4cqw;z-index:5;
+    display:grid;grid-template-columns:repeat(4,1fr);gap:0 2.4cqw;align-items:start}
+  .col h2{font-size:1.05cqw;letter-spacing:.14em;text-transform:uppercase;
+    padding-bottom:.8cqw;border-bottom:1px solid var(--ink);margin-bottom:1.1cqw;
+    font-weight:400}
+  .col p{font-size:1.5cqw;line-height:1.34;letter-spacing:-.005em;text-transform:uppercase}
+  .col p.sm{font-size:1.15cqw;line-height:1.42;font-weight:400;letter-spacing:.02em}
+  .col .sp{height:1.1cqw}
+
+  .foot{position:absolute;left:4cqw;right:4cqw;bottom:4cqw;z-index:5;
+    display:flex;justify-content:space-between;align-items:flex-end;
+    font-size:1.15cqw;line-height:1.36;letter-spacing:.06em;text-transform:uppercase}
+  .foot b{font-size:2.2cqw;letter-spacing:-.015em;display:block;line-height:1}
+  .stamp{position:absolute;right:4cqw;top:36cqw;z-index:6;width:9cqw;height:9cqw;
+    border-radius:50%;background:var(--red);mix-blend-mode:multiply}
+
+  .grain{position:absolute;inset:0;z-index:50;pointer-events:none;mix-blend-mode:multiply;opacity:.45;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/><feComponentTransfer><feFuncA type='linear' slope='0.3'/></feComponentTransfer></filter><rect width='200' height='200' filter='url(%23n)'/></svg>");
+    background-size:200px 200px}
+</style></head>
+<body><main class="sheet">
+
+  <div class="plate p1"></div>
+  <div class="plate p2"></div>
+  <div class="plate p3"></div>
+
+  <div class="mast">
+    <h1>Static<br>Bloom</h1>
+    <div class="sub"><span>Three days of amplified music</span>
+      <span>Lisbon · 12—14 June 2026</span></div>
+  </div>
+
+  <div class="grid">
+    <div class="col">
+      <h2>Thursday</h2>
+      <p>Nadia Rask</p>
+      <p>Ostroga</p>
+      <p class="sm">Kalimba Ensemble</p>
+      <p>Ferro &amp; Duarte</p>
+      <div class="sp"></div>
+      <p class="sm">Doors 19:00<br>Main hall</p>
+    </div>
+    <div class="col">
+      <h2>Friday</h2>
+      <p>Hantou</p>
+      <p>Sela Brik</p>
+      <p>Yusra</p>
+      <p class="sm">Low Tide Quartet</p>
+      <div class="sp"></div>
+      <p class="sm">Doors 18:00<br>Both halls</p>
+    </div>
+    <div class="col">
+      <h2>Saturday</h2>
+      <p>Brik &amp; Sela</p>
+      <p>Mireia Coll</p>
+      <p class="sm">Ensemble Pinhal</p>
+      <p>Ovnis do Sul</p>
+      <div class="sp"></div>
+      <p class="sm">Doors 17:00<br>Main hall</p>
+    </div>
+    <div class="col">
+      <h2>Extra</h2>
+      <p class="sm">Talks, listening room, record fair Sunday 12—18:00.<br><br>
+        Single day 28€<br>Three days 64€</p>
+    </div>
+  </div>
+
+  <div class="stamp"></div>
+
+  <div class="foot">
+    <div><b>LX Factory</b>Rua Rodrigues de Faria 103<br>1300-501 Lisboa</div>
+    <div>staticbloom.pt<br>@staticbloom</div>
+  </div>
+
+  <div class="grain"></div>
+</main></body></html>

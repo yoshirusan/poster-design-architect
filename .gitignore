@@ -1,0 +1,20 @@
+# model / HF cache (600MB+, never commit)
+.hf/
+**/.hf/
+
+# intermediate renders
+out/
+**/_raw*.png
+
+# analysis caches
+analysis/*.npy
+analysis/*.csv
+analysis/contact_sheet.png
+analysis/sheet_*.png
+analysis/projection.png
+analysis/k12_*
+analysis/corpus_palettes.json
+
+# OS
+.DS_Store
+Thumbs.db

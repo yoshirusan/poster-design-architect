@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>The Long Field — Book launch</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{background:#101010;display:grid;place-items:center;min-height:100dvh}
+  .sheet{
+    position:relative;width:min(96vw,1080px);aspect-ratio:4/5;
+    container-type:inline-size;overflow:hidden;isolation:isolate;
+    --ground:#E6E4DF; --ink:#151515;
+    --red:#DB533E; --slate:#4B637C; --khaki:#BEB482;
+    background:var(--ground);color:var(--ink);
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:700;
+    -webkit-font-smoothing:antialiased;
+  }
+  .plate{position:absolute;mix-blend-mode:multiply}
+  .p1{right:-6cqw;top:-4cqw;width:64cqw;height:64cqw;background:var(--khaki);
+      clip-path:circle(50% at 50% 50%)}
+  .p2{left:-12cqw;bottom:-14cqw;width:58cqw;height:58cqw;background:var(--slate);
+      clip-path:circle(50% at 50% 50%)}
+
+  /* the second sheet, sitting on top of the first */
+  .inner{
+    position:absolute;left:14cqw;top:11cqw;width:60cqw;height:74cqw;
+    background:var(--ground);z-index:4;
+    box-shadow:0 0 0 1px var(--ink), 0 2.4cqw 0 -1px rgba(21,21,21,.18);
+    padding:4cqw 4cqw 3.4cqw;
+    display:flex;flex-direction:column;
+  }
+  .inner .kicker{font-size:1.0cqw;letter-spacing:.16em;text-transform:uppercase;
+    font-weight:400;display:flex;justify-content:space-between}
+  .inner h1{font-size:7.4cqw;line-height:.9;letter-spacing:-.035em;text-transform:uppercase;
+    margin-top:3.2cqw;margin-left:-.2cqw}
+  .inner h1 em{font-style:normal;color:var(--red)}
+  .inner .author{margin-top:auto;font-size:1.55cqw;line-height:1.3;text-transform:uppercase}
+  .inner .meta{margin-top:2.2cqw;padding-top:1.4cqw;border-top:1px solid var(--ink);
+    font-size:1.0cqw;line-height:1.45;letter-spacing:.03em;text-transform:uppercase;
+    font-weight:400;display:flex;justify-content:space-between;gap:2cqw}
+  .band{position:absolute;left:14cqw;top:66cqw;width:60cqw;height:6.4cqw;
+    background:var(--red);mix-blend-mode:multiply;z-index:5}
+
+  .outer{position:absolute;inset:0;z-index:3;pointer-events:none}
+  .outer .l{position:absolute;left:3cqw;top:3cqw;font-size:1.15cqw;letter-spacing:.09em;
+    text-transform:uppercase;line-height:1.4}
+  .outer .r{position:absolute;right:3cqw;bottom:3cqw;font-size:1.15cqw;letter-spacing:.09em;
+    text-transform:uppercase;line-height:1.4;text-align:right}
+  .outer .tl{position:absolute;right:3cqw;top:3cqw;font-size:1.15cqw;letter-spacing:.09em;
+    text-transform:uppercase;line-height:1.4;text-align:right}
+
+  .grain{position:absolute;inset:0;z-index:50;pointer-events:none;mix-blend-mode:multiply;opacity:.45;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/><feComponentTransfer><feFuncA type='linear' slope='0.3'/></feComponentTransfer></filter><rect width='200' height='200' filter='url(%23n)'/></svg>");
+    background-size:200px 200px}
+</style></head>
+<body><main class="sheet">
+
+  <div class="plate p1"></div>
+  <div class="plate p2"></div>
+
+  <div class="inner">
+    <div class="kicker"><span>Essays 2019—2025</span><span>№ 04</span></div>
+    <h1>The long<br>field of<br><em>attention</em></h1>
+    <div class="author">Mireia Coll<br><span style="font-weight:400">with an afterword by Ana Ferreira</span></div>
+    <div class="meta">
+      <span>Launch<br>Thu 23.04.26<br>19:00</span>
+      <span>Livraria Ferro<br>Rua da Boavista 71<br>Porto</span>
+      <span>168 pp<br>18 €</span>
+    </div>
+  </div>
+  <div class="band"></div>
+
+  <div class="outer">
+    <div class="l">Chão Editora<br>Porto · 2026</div>
+    <div class="tl">Reading<br>+ conversation</div>
+    <div class="r">Free entry<br>Limited seating</div>
+  </div>
+
+  <div class="grain"></div>
+</main></body></html>

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Studio Open — Field Office, Copenhagen</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{background:#101010;display:grid;place-items:center;min-height:100dvh}
+  .sheet{
+    position:relative;width:min(94vw,1000px);aspect-ratio:1/1;
+    container-type:inline-size;overflow:hidden;isolation:isolate;
+    --ground:#F0F0EF; --ink:#040506; --accent:#C89CB4;
+    background:var(--ground);color:var(--ink);
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  /* hard vertical edge — the whole composition is a 6/6 split */
+  .split{position:absolute;left:50cqw;top:0;bottom:0;width:1px;background:var(--ink)}
+  .field{position:absolute;left:50cqw;top:0;bottom:0;right:0;background:var(--accent)}
+
+  .left{position:absolute;left:5.5cqw;top:5.5cqw;width:39cqw;bottom:5cqw;
+    display:flex;flex-direction:column}
+  .right{position:absolute;left:55.5cqw;top:5.5cqw;right:5.5cqw;bottom:5cqw;
+    display:flex;flex-direction:column}
+
+  .tag{font-size:0.95cqw;letter-spacing:.11em;text-transform:uppercase;font-weight:400}
+  h1{font-size:6.6cqw;line-height:1;letter-spacing:-.026em;font-weight:700;
+    margin-top:3.2cqw;margin-left:-.2cqw}
+  .lede{font-size:1.45cqw;line-height:1.38;font-weight:400;margin-top:2.6cqw;max-width:30ch}
+  .blk{margin-top:auto;font-size:0.95cqw;line-height:1.62;letter-spacing:.035em;
+    text-transform:uppercase;font-weight:400}
+  .blk b{display:block;font-size:1.35cqw;letter-spacing:-.005em;
+    text-transform:none;margin-bottom:.7cqw}
+
+  .right h2{font-size:2.5cqw;line-height:1.08;letter-spacing:-.012em;font-weight:700;
+    max-width:16ch}
+  .right .lbl{font-size:0.9cqw;letter-spacing:.12em;text-transform:uppercase;
+    font-weight:400;margin-bottom:1.4cqw}
+  .list{margin-top:2.4cqw;font-size:1.25cqw;line-height:1.52;font-weight:400}
+  .list span{display:block;font-size:0.9cqw;letter-spacing:.07em;
+    text-transform:uppercase;color:var(--ink);opacity:.62;margin-top:.1cqw}
+  .list div{margin-bottom:1.1cqw}
+  .bottom{margin-top:auto;font-size:0.95cqw;line-height:1.6;letter-spacing:.04em;
+    text-transform:uppercase;font-weight:400;border-top:1px solid var(--ink);padding-top:.9cqw}
+
+  .grain{position:absolute;inset:0;z-index:50;pointer-events:none;mix-blend-mode:multiply;opacity:.14;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/><feComponentTransfer><feFuncA type='linear' slope='0.3'/></feComponentTransfer></filter><rect width='220' height='220' filter='url(%23n)'/></svg>");
+    background-size:220px 220px}
+</style></head>
+<body><main class="sheet">
+  <div class="field"></div>
+  <div class="split"></div>
+
+  <div class="left">
+    <div class="tag">Field Office<br>Refshalevej 173A · København</div>
+    <h1>Open<br>studio<br>week</h1>
+    <div class="lede">Six days of drawings, models and unfinished work.
+      The coffee is on, the tracing paper is out.</div>
+    <div class="blk">
+      <b>20 — 25 April 2026</b>
+      Wed—Fri 12—19<br>Sat—Sun 11—17<br>Mon closed
+    </div>
+  </div>
+
+  <div class="right">
+    <div class="lbl">Programme</div>
+    <h2>What is on the tables</h2>
+    <div class="list">
+      <div>Housing at Refshaleøen<span>Model, 1:200 — ongoing</span></div>
+      <div>Harbour bath, three versions<span>Drawings, A1</span></div>
+      <div>School in Nørrebro<span>Section, 1:50</span></div>
+      <div>Materials library<span>Open shelf, all week</span></div>
+      <div>Talk: Brik &amp; Sela<span>Sat 15:00</span></div>
+      <div>Talk: Ana Ferreira<span>Sun 14:00</span></div>
+    </div>
+    <div class="bottom">fieldoffice.dk<br>Free · no booking · wheelchair accessible</div>
+  </div>
+
+  <div class="grain"></div>
+</main></body></html>

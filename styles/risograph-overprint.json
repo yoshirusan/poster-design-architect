@@ -1,0 +1,255 @@
+{
+  "slug": "risograph-overprint",
+  "name": "Risograph / Overprint",
+  "cluster": 1,
+  "corpus_n": 63,
+  "one_liner": "Three flat inks multiplied on cheap stock. Density over air, colour over contrast.",
+  "use_when": [
+    "club and festival line-ups",
+    "record and book launches",
+    "small-press and zine culture",
+    "anything with lots of facts to carry"
+  ],
+  "avoid_when": [
+    "luxury or clinical brands",
+    "dark or photographic imagery",
+    "a single clear message"
+  ],
+  "measured": {
+    "whitespace_pct": 34.8,
+    "colours_median": 6.0,
+    "contrast_median": 2.57,
+    "sat_p90_median": 0.8,
+    "mono_pct": 3.2,
+    "light_ground_pct": 33.3,
+    "edge_density": 0.1457,
+    "texture": 0.798,
+    "symmetry": {
+      "h": 0.749,
+      "v": 0.709
+    },
+    "aspect": {
+      "median": 0.801,
+      "portrait": 0.556,
+      "squareish": 0.397,
+      "landscape": 0.048
+    },
+    "mass_zone": {
+      "top": 0.639,
+      "middle": 0.688,
+      "bottom": 0.648,
+      "left": 0.643,
+      "centre": 0.672,
+      "right": 0.654
+    },
+    "corpus_palette": [
+      "#151515",
+      "#E4E5E5",
+      "#C0B6AF",
+      "#4C4D57",
+      "#728385",
+      "#DC6138"
+    ],
+    "corpus_accents": [
+      "#10100F",
+      "#4B637C",
+      "#DB533E",
+      "#BEB482"
+    ],
+    "mass_grid_5x7": [
+      [
+        0.505,
+        0.586,
+        0.593,
+        0.609,
+        0.583,
+        0.629,
+        0.597
+      ],
+      [
+        0.612,
+        0.73,
+        0.732,
+        0.713,
+        0.685,
+        0.725,
+        0.646
+      ],
+      [
+        0.598,
+        0.72,
+        0.727,
+        0.732,
+        0.716,
+        0.712,
+        0.611
+      ],
+      [
+        0.617,
+        0.737,
+        0.73,
+        0.729,
+        0.739,
+        0.733,
+        0.625
+      ],
+      [
+        0.532,
+        0.628,
+        0.606,
+        0.593,
+        0.599,
+        0.648,
+        0.561
+      ]
+    ]
+  },
+  "geometry": {
+    "aspect": "4:5",
+    "margin_cqw": [
+      3,
+      4.5
+    ],
+    "grid": {
+      "cols": 12,
+      "rows": 14
+    },
+    "align": "multi-column, everything on the 12-grid"
+  },
+  "colour": {
+    "ground": "#E6E4DF",
+    "ink": "#151515",
+    "accent": [
+      "#DB533E",
+      "#4B637C",
+      "#BEB482"
+    ],
+    "accent_policy": "2-3 accents, always via mix-blend-mode: multiply; overlaps must produce a fourth colour",
+    "max_colours": 4,
+    "contrast_target": "2.2:1 - 3.2:1 (deliberately low)",
+    "forbidden": [
+      "gradient",
+      "drop shadow",
+      "photographic realism",
+      "a palette that only has one ink"
+    ]
+  },
+  "type": {
+    "display": {
+      "stack": "\"Helvetica Neue\", Helvetica, Arial, sans-serif",
+      "case": "upper",
+      "weight": 700,
+      "size_cqw": [
+        6,
+        9
+      ],
+      "leading": [
+        0.9,
+        0.96
+      ],
+      "tracking": [
+        -0.015,
+        0
+      ]
+    },
+    "micro": {
+      "stack": "\"Helvetica Neue\", Helvetica, Arial, sans-serif",
+      "case": "upper",
+      "weight": 700,
+      "size_cqw": [
+        1.0,
+        1.35
+      ],
+      "leading": [
+        1.05,
+        1.18
+      ],
+      "tracking": [
+        0,
+        0.02
+      ],
+      "rule": "uppercase micro type is set tight — 1.05-1.18 leading, never 1.3+. Loose micro leading is the single fastest way to make a poster look like a wireframe."
+    },
+    "scale_ratio": 7,
+    "max_chars": {
+      "display": 28,
+      "micro": 34
+    },
+    "hierarchy": "no more than 2x between biggest and next; density is the point"
+  },
+  "texture": {
+    "grain": {
+      "opacity": 0.45,
+      "base_frequency": 0.95,
+      "blend": "multiply"
+    },
+    "misregistration_cqw": 0.18,
+    "overprint": "screen + multiply plates offset by 0.15-0.25cqw"
+  },
+  "mass": {
+    "whitespace_pct": [
+      30,
+      40
+    ],
+    "centre_bias": "flat",
+    "rule": "the densest style in the corpus - cover 60-70% of the sheet"
+  },
+  "layouts": [
+    {
+      "id": "01",
+      "name": "Column grid + colour fields",
+      "note": "3-4 columns, tinted blocks behind"
+    },
+    {
+      "id": "02",
+      "name": "Poster in poster",
+      "note": "a second framed sheet on top of the first"
+    },
+    {
+      "id": "03",
+      "name": "Dense block + one form",
+      "note": "a wall of type, one flat shape over it"
+    }
+  ],
+  "anti_patterns": [
+    "centred single message",
+    "pure white ground",
+    "fewer than 2 inks",
+    "thin weights below 600"
+  ],
+  "verification": [
+    "at least 2 overlapping multiply plates",
+    "no area of flat untouched ground > 30%",
+    "letterforms do not collide",
+    "grain visible at 100%"
+  ],
+  "provenance": [
+    "poster_0005.jpg",
+    "poster_0031.jpg",
+    "poster_0044.jpg",
+    "poster_0050.jpg",
+    "poster_0101.jpg",
+    "poster_0106.jpg",
+    "poster_0168.jpg",
+    "poster_0199.jpg"
+  ],
+  "matrix_type": {
+    "enabled": true,
+    "scale_cqw": [
+      10,
+      16
+    ],
+    "cell_margin_pct": 9,
+    "shape": "dot",
+    "material": {
+      "on_cell": "solid ink",
+      "variation": [
+        "%9 == 0 -> donut: radial-gradient(paper 0 28%, ink 31%)",
+        "%6 == 0 -> specular split: linear-gradient(ang, ink 49%, #9a9a98 51%, ink)",
+        "%23 == 0 -> single accent cell"
+      ],
+      "off_cell": "rgba(ink,.22) at scale(.2)",
+      "rule": "every cell is drawn; off-cells are ghosted, never omitted"
+    }
+  }
+}

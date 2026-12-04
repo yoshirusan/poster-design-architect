@@ -1,0 +1,253 @@
+{
+  "slug": "neo-swiss-geometric",
+  "name": "Neo-Swiss Geometric",
+  "cluster": 8,
+  "corpus_n": 121,
+  "one_liner": "Flat geometry on warm stock. The airiest style in the corpus.",
+  "use_when": [
+    "architectural practice",
+    "gallery and museum programming",
+    "editorial and publishing",
+    "cultural festivals"
+  ],
+  "avoid_when": [
+    "high-energy consumer launches",
+    "photographic products",
+    "posters that must shout in a feed"
+  ],
+  "measured": {
+    "whitespace_pct": 54.1,
+    "colours_median": 5.0,
+    "contrast_median": 3.72,
+    "sat_p90_median": 0.525,
+    "mono_pct": 33.1,
+    "light_ground_pct": 54.5,
+    "edge_density": 0.0604,
+    "texture": 0.715,
+    "symmetry": {
+      "h": 0.773,
+      "v": 0.776
+    },
+    "aspect": {
+      "median": 0.801,
+      "portrait": 0.612,
+      "squareish": 0.372,
+      "landscape": 0.017
+    },
+    "mass_zone": {
+      "top": 0.439,
+      "middle": 0.534,
+      "bottom": 0.442,
+      "left": 0.448,
+      "centre": 0.552,
+      "right": 0.436
+    },
+    "corpus_palette": [
+      "#E9E7E4",
+      "#151613",
+      "#A9ABAC",
+      "#4D6480",
+      "#EDC01E",
+      "#D53223"
+    ],
+    "corpus_accents": [
+      "#10130E",
+      "#667D9F",
+      "#EDC02F",
+      "#D43123"
+    ],
+    "mass_grid_5x7": [
+      [
+        0.285,
+        0.382,
+        0.403,
+        0.414,
+        0.398,
+        0.379,
+        0.272
+      ],
+      [
+        0.299,
+        0.532,
+        0.636,
+        0.658,
+        0.637,
+        0.545,
+        0.301
+      ],
+      [
+        0.282,
+        0.565,
+        0.673,
+        0.67,
+        0.649,
+        0.562,
+        0.337
+      ],
+      [
+        0.308,
+        0.556,
+        0.645,
+        0.634,
+        0.59,
+        0.513,
+        0.297
+      ],
+      [
+        0.302,
+        0.411,
+        0.445,
+        0.426,
+        0.399,
+        0.378,
+        0.287
+      ]
+    ]
+  },
+  "geometry": {
+    "aspect": "4:5",
+    "margin_cqw": [
+      6,
+      9
+    ],
+    "grid": {
+      "cols": 6,
+      "rows": 6
+    },
+    "align": "flush left or optically centred; generous margins"
+  },
+  "colour": {
+    "ground": "#E9E7E4",
+    "ink": "#151613",
+    "accent": [
+      "#EDC02F",
+      "#D43123",
+      "#667D9F"
+    ],
+    "accent_policy": "1-2 accents as pure flat area; often just one",
+    "max_colours": 3,
+    "contrast_target": "3.4:1 - 4.5:1",
+    "forbidden": [
+      "texture",
+      "gradient",
+      "distressed edges"
+    ]
+  },
+  "type": {
+    "display": {
+      "stack": "\"Helvetica Neue\", Helvetica, Arial, sans-serif",
+      "case": "upper",
+      "weight": 700,
+      "size_cqw": [
+        4,
+        7
+      ],
+      "leading": [
+        1.0,
+        1.1
+      ],
+      "tracking": [
+        -0.01,
+        0.02
+      ]
+    },
+    "micro": {
+      "stack": "\"Helvetica Neue\", Helvetica, Arial, sans-serif",
+      "case": "upper",
+      "weight": 400,
+      "size_cqw": [
+        0.7,
+        0.95
+      ],
+      "leading": [
+        1.05,
+        1.18
+      ],
+      "tracking": [
+        0.02,
+        0.08
+      ],
+      "rule": "uppercase micro type is set tight — 1.05-1.18 leading, never 1.3+. Loose micro leading is the single fastest way to make a poster look like a wireframe."
+    },
+    "scale_ratio": 6,
+    "max_chars": {
+      "display": 30,
+      "micro": 44
+    },
+    "hierarchy": "small display, generous leading, micro caps as ornament"
+  },
+  "texture": {
+    "grain": {
+      "opacity": 0.1,
+      "base_frequency": 1.25,
+      "blend": "multiply"
+    },
+    "halftone": null
+  },
+  "mass": {
+    "whitespace_pct": [
+      50,
+      60
+    ],
+    "centre_bias": "centre 0.55 (least biased)",
+    "rule": "the airiest style - at least half the sheet is bare stock"
+  },
+  "layouts": [
+    {
+      "id": "01",
+      "name": "Geometry + micro caps",
+      "note": "two flat forms, all type at 0.8cqw"
+    },
+    {
+      "id": "02",
+      "name": "Arc composition",
+      "note": "circles and arcs, one cropped by the trim"
+    },
+    {
+      "id": "03",
+      "name": "Offset blocks",
+      "note": "two rectangles refusing to align"
+    }
+  ],
+  "anti_patterns": [
+    "texture",
+    "grain above 0.12",
+    "loud display type",
+    "more than 2 accents"
+  ],
+  "verification": [
+    "bare ground >= 50%",
+    "no element with visible noise",
+    "type never exceeds 7cqw",
+    "accent count <= 2"
+  ],
+  "provenance": [
+    "poster_0035.jpg",
+    "poster_0036.jpg",
+    "poster_0047.jpg",
+    "poster_0060.jpg",
+    "poster_0063.jpg",
+    "poster_0078.jpg",
+    "poster_0080.jpg",
+    "poster_0091.jpg"
+  ],
+  "matrix_type": {
+    "enabled": true,
+    "scale_cqw": [
+      3,
+      5
+    ],
+    "cell_margin_pct": 12,
+    "shape": "dot",
+    "material": {
+      "on_cell": "solid ink",
+      "variation": [
+        "%9 == 0 -> donut: radial-gradient(paper 0 28%, ink 31%)",
+        "%6 == 0 -> specular split: linear-gradient(ang, ink 49%, #9a9a98 51%, ink)",
+        "%23 == 0 -> single accent cell"
+      ],
+      "off_cell": "rgba(ink,.22) at scale(.2)",
+      "rule": "every cell is drawn; off-cells are ghosted, never omitted"
+    }
+  }
+}

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>FRAGMENT — Research Conference</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{background:#101010;display:grid;place-items:center;min-height:100dvh}
+  .sheet{
+    position:relative;width:min(94vw,1000px);aspect-ratio:1/1;
+    container-type:inline-size;overflow:hidden;isolation:isolate;
+    --ground:#ECECEC; --ink:#050606; --accent:#D54C34;
+    background:var(--ground);color:var(--ink);
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:700;
+    -webkit-font-smoothing:antialiased;
+  }
+  .micro{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-weight:400;
+    font-size:0.8cqw;line-height:1.34;letter-spacing:.06em;text-transform:uppercase}
+
+  /* the word cut into a matrix of cells — each cell clips one glyph fragment */
+  .matrix{position:absolute;left:4cqw;right:4cqw;top:9cqw;display:grid;
+    grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(3,1fr);
+    gap:0.5cqw;height:60cqw}
+  .cell{position:relative;overflow:hidden}
+  .cell i{position:absolute;display:block;font-style:normal;
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:700;
+    font-size:20cqw;line-height:.78;letter-spacing:-.05em;text-transform:uppercase;
+    white-space:nowrap;color:var(--ink)}
+  /* one cell inverts, one cell carries the accent */
+  .cell.inv{background:var(--ink)}
+  .cell.inv i{color:var(--ground)}
+  .cell.acc i{color:var(--accent)}
+  .cell.dots i{
+    color:transparent;
+    background-image:repeating-radial-gradient(circle at center,
+      var(--ink) 0 0.17cqw, transparent 0.17cqw 0.5cqw);
+    background-size:.5cqw .5cqw;
+    -webkit-background-clip:text;background-clip:text}
+
+  .top{position:absolute;left:4cqw;right:4cqw;top:4cqw;display:flex;justify-content:space-between}
+  .bar{position:absolute;left:4cqw;right:4cqw;top:71.5cqw;height:1px;background:var(--ink)}
+
+  .foot{position:absolute;left:4cqw;right:4cqw;bottom:4cqw;
+    display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:0 3.4cqw;align-items:end}
+  .foot h2{font-size:3.4cqw;line-height:.95;letter-spacing:-.03em;text-transform:uppercase}
+  .foot p{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-weight:400;
+    font-size:0.8cqw;line-height:1.55;letter-spacing:.04em;text-transform:uppercase}
+
+  .grain{position:absolute;inset:0;z-index:50;pointer-events:none;mix-blend-mode:multiply;opacity:.35;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/><feComponentTransfer><feFuncA type='linear' slope='0.3'/></feComponentTransfer></filter><rect width='220' height='220' filter='url(%23n)'/></svg>");
+    background-size:220px 220px}
+</style></head>
+<body><main class="sheet">
+
+  <div class="micro top">
+    <span>Fragment<br>Symposium on partial archives</span>
+    <span>Institute for Media Studies<br>28.11.2026 · Amsterdam</span>
+  </div>
+
+  <div class="matrix" id="m"></div>
+  <div class="bar"></div>
+
+  <div class="foot">
+    <div>
+      <h2>What survives<br>is never the<br>whole record</h2>
+    </div>
+    <div><p>Keynotes<br>Mireia Coll<br>Ana Ferreira<br>Yusra</p></div>
+    <div><p>Free · register<br>fragment.media<br>Doors 09:00</p></div>
+  </div>
+
+  <div class="grain"></div>
+
+<script>
+  // 6 x 3 cells, each showing a different window onto the same word
+  const word = "FRAGMENT";
+  const cols = 6, rows = 3, cellW = 92 / cols, cellH = 60 / rows;
+  const mods = {5:"inv", 11:"acc", 14:"dots", 3:"dots"};
+  const m = document.getElementById("m");
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      const i = r * cols + c;
+      const d = document.createElement("div");
+      d.className = "cell" + (mods[i] ? " " + mods[i] : "");
+      const s = document.createElement("i");
+      s.textContent = word;
+      // slide the word so this cell shows a different slice of it
+      s.style.left = `calc(${-(c * cellW) + 0}cqw)`;
+      s.style.top  = `calc(${-(r * cellH) + 0}cqw)`;
+      d.appendChild(s);
+      m.appendChild(d);
+    }
+  }
+</script>
+</main></body></html>

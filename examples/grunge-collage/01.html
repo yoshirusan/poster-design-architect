@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>NO ENCORE — Punk, Hamburg</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{background:#101010;display:grid;place-items:center;min-height:100dvh}
+  .sheet{
+    position:relative;width:min(94vw,1000px);aspect-ratio:4/5;
+    container-type:inline-size;overflow:hidden;isolation:isolate;
+    --ground:#EEEEED; --ink:#08080A; --a:#D5876B; --b:#3C71C1;
+    background:var(--ground);color:var(--ink);
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:700;
+    -webkit-font-smoothing:antialiased;
+  }
+  .duo{position:absolute;left:0;top:14cqw;right:0;height:56cqw;z-index:1;
+    background:
+      radial-gradient(62% 48% at 34% 26%,#6E7C8A 0%,transparent 64%),
+      radial-gradient(56% 44% at 72% 70%,#2B3138 0%,transparent 68%),
+      linear-gradient(162deg,#3E464E 0%,#171A1E 100%);
+    filter:contrast(1.24) saturate(.35) url(#grit)}
+  .duo::after{content:"";position:absolute;inset:0;
+    background:repeating-radial-gradient(circle at center,
+      rgba(0,0,0,.6) 0 .2cqw,transparent .2cqw .52cqw);
+    background-size:.52cqw .52cqw;mix-blend-mode:multiply;opacity:.75}
+
+  .patch{position:absolute;z-index:2;mix-blend-mode:multiply}
+  .p1{left:-6cqw;top:34cqw;width:46cqw;height:34cqw;background:var(--a);
+    clip-path:polygon(0 12%,58% 0,100% 34%,86% 100%,6% 88%);filter:url(#rough)}
+  .p2{right:-4cqw;top:6cqw;width:34cqw;height:26cqw;background:var(--b);
+    clip-path:polygon(8% 0,100% 14%,92% 88%,0 100%);filter:url(#rough)}
+
+  h1{position:absolute;left:3cqw;top:16cqw;z-index:6;
+    font-size:13.4cqw;line-height:.84;letter-spacing:-.045em;text-transform:uppercase;
+    filter:url(#rough);margin-left:-.3cqw}
+  h1 span{display:block;mix-blend-mode:difference;color:#EEEEED}
+  h1 span:nth-child(2){margin-left:5cqw}
+
+  .micro{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-weight:400;
+    font-size:.8cqw;line-height:1.12;letter-spacing:.09em;text-transform:uppercase}
+  .tl{position:absolute;left:3.4cqw;top:3.4cqw;z-index:8;display:flex;gap:2.4cqw}
+  .tr{position:absolute;right:3.4cqw;top:3.4cqw;z-index:8;text-align:right}
+
+  .lineup{position:absolute;left:3.4cqw;right:3.4cqw;top:74cqw;z-index:8;
+    display:grid;grid-template-columns:1fr 1fr;gap:0 3cqw}
+  .lineup h2{font-size:2.2cqw;line-height:1;letter-spacing:-.02em;text-transform:uppercase;
+    filter:url(#rough)}
+  .lineup p{margin-top:.6cqw}
+  .lineup .micro{font-size:.78cqw}
+
+  .foot{position:absolute;left:3.4cqw;right:3.4cqw;bottom:3.4cqw;z-index:8;
+    display:flex;justify-content:space-between;align-items:flex-end}
+
+  .scan{position:absolute;inset:0;z-index:20;pointer-events:none;
+    background:repeating-linear-gradient(0deg,rgba(8,8,10,.10) 0 1px,transparent 1px .38cqw);
+    mix-blend-mode:multiply}
+  .grain{position:absolute;inset:0;z-index:50;pointer-events:none;mix-blend-mode:multiply;opacity:.55;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/><feComponentTransfer><feFuncA type='linear' slope='0.3'/></feComponentTransfer></filter><rect width='200' height='200' filter='url(%23n)'/></svg>");
+    background-size:200px 200px}
+</style></head>
+<body><main class="sheet">
+
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="6" xChannelSelector="R" yChannelSelector="G"/></filter>
+    <filter id="grit"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" result="n"/>
+      <feColorMatrix in="n" type="saturate" values="0" result="m"/>
+      <feBlend in="SourceGraphic" in2="m" mode="multiply"/></filter>
+  </svg>
+
+  <div class="duo"></div>
+  <div class="patch p1"></div>
+  <div class="patch p2"></div>
+
+  <h1><span>No</span><span>encore</span></h1>
+
+  <div class="tl micro"><span>Hafenklang<br>Hamburg</span><span>Saal 2<br>Doors 20:00</span></div>
+  <div class="tr micro">Five bands<br>No support, no break<br>Fri 27.02.26</div>
+
+  <div class="lineup">
+    <div><h2>Ostroga</h2><p class="micro">Hamburg — 21:00<br>hardcore, 28 min</p></div>
+    <div><h2>Low Tide</h2><p class="micro">Leeds — 21:45<br>noise rock</p></div>
+    <div><h2>Hantou</h2><p class="micro">Berlin — 22:30<br>three guitars</p></div>
+    <div><h2>Keller</h2><p class="micro">Bremen — 23:20<br>first show in two years</p></div>
+  </div>
+
+  <div class="foot micro">
+    <span>Hafenklang · Grosse Elbstrasse 66<br>€ 14 at the door · no presale</span>
+    <span style="text-align:right">All ages until 23:00<br>Cash only</span>
+  </div>
+
+  <div class="scan"></div>
+  <div class="grain"></div>
+</main></body></html>

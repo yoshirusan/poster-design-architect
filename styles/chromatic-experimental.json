@@ -1,0 +1,255 @@
+{
+  "slug": "chromatic-experimental",
+  "name": "Chromatic Experimental",
+  "cluster": 6,
+  "corpus_n": 94,
+  "one_liner": "Centred, symmetrical, and lit from inside. Colour as material.",
+  "use_when": [
+    "album and EP art",
+    "tech and gaming launches",
+    "nightlife and immersive events",
+    "anything with a 3D or liquid motif"
+  ],
+  "avoid_when": [
+    "documentation and wayfinding",
+    "print-only budgets",
+    "audiences that need fast legibility"
+  ],
+  "measured": {
+    "whitespace_pct": 49.2,
+    "colours_median": 5.0,
+    "contrast_median": 6.74,
+    "sat_p90_median": 0.404,
+    "mono_pct": 35.1,
+    "light_ground_pct": 28.7,
+    "edge_density": 0.0704,
+    "texture": 0.751,
+    "symmetry": {
+      "h": 0.883,
+      "v": 0.861
+    },
+    "aspect": {
+      "median": 1.0,
+      "portrait": 0.234,
+      "squareish": 0.755,
+      "landscape": 0.011
+    },
+    "mass_zone": {
+      "top": 0.502,
+      "middle": 0.556,
+      "bottom": 0.489,
+      "left": 0.476,
+      "centre": 0.721,
+      "right": 0.469
+    },
+    "corpus_palette": [
+      "#060606",
+      "#ECECEA",
+      "#2C362F",
+      "#6D787B",
+      "#C1B1B0",
+      "#DE8331"
+    ],
+    "corpus_accents": [
+      "#080B0A",
+      "#D35338",
+      "#E0BC65",
+      "#2C716E"
+    ],
+    "mass_grid_5x7": [
+      [
+        0.149,
+        0.484,
+        0.619,
+        0.622,
+        0.621,
+        0.484,
+        0.15
+      ],
+      [
+        0.145,
+        0.602,
+        0.794,
+        0.799,
+        0.815,
+        0.618,
+        0.133
+      ],
+      [
+        0.144,
+        0.613,
+        0.801,
+        0.808,
+        0.813,
+        0.593,
+        0.12
+      ],
+      [
+        0.15,
+        0.624,
+        0.819,
+        0.804,
+        0.805,
+        0.606,
+        0.124
+      ],
+      [
+        0.154,
+        0.459,
+        0.573,
+        0.566,
+        0.563,
+        0.447,
+        0.145
+      ]
+    ]
+  },
+  "geometry": {
+    "aspect": "1:1",
+    "margin_cqw": [
+      4,
+      6
+    ],
+    "grid": {
+      "cols": 4,
+      "rows": 4
+    },
+    "align": "centred, symmetrical - symmetry is a hard rule"
+  },
+  "colour": {
+    "ground": "#08090A",
+    "ink": "#ECECEA",
+    "accent": [
+      "#D35338",
+      "#E0BC65",
+      "#2C716E",
+      "#7A4FA8"
+    ],
+    "accent_policy": "2-3 chromatic stops in a gradient; black is the ground",
+    "max_colours": 5,
+    "contrast_target": ">= 6:1 for any type",
+    "forbidden": [
+      "paper ground",
+      "flat single-colour fills only",
+      "warm cream stock"
+    ]
+  },
+  "type": {
+    "display": {
+      "stack": "\"Helvetica Neue\", Helvetica, Arial, sans-serif",
+      "case": "upper",
+      "weight": 700,
+      "size_cqw": [
+        10,
+        16
+      ],
+      "leading": [
+        0.85,
+        0.92
+      ],
+      "tracking": [
+        -0.03,
+        -0.015
+      ]
+    },
+    "micro": {
+      "stack": "ui-monospace, \"SF Mono\", Menlo, Consolas, monospace",
+      "case": "upper",
+      "weight": 400,
+      "size_cqw": [
+        0.8,
+        1.0
+      ],
+      "leading": [
+        1.05,
+        1.18
+      ],
+      "tracking": [
+        0.02,
+        0.05
+      ],
+      "rule": "uppercase micro type is set tight — 1.05-1.18 leading, never 1.3+. Loose micro leading is the single fastest way to make a poster look like a wireframe."
+    },
+    "scale_ratio": 12,
+    "max_chars": {
+      "display": 14,
+      "micro": 38
+    },
+    "hierarchy": "a single centred mark, a strapline, a machine-like caption block"
+  },
+  "texture": {
+    "grain": {
+      "opacity": 0.28,
+      "base_frequency": 1.3,
+      "blend": "overlay"
+    },
+    "gradient": "conic + radial, 2-3 stops, no more",
+    "aberration": "text-shadow ±0.12cqw in two chromatic hues",
+    "specular": "one linear highlight at 105-125deg, white at 0.10-0.18 alpha"
+  },
+  "mass": {
+    "whitespace_pct": [
+      44,
+      55
+    ],
+    "centre_bias": "very high (centre 0.72)",
+    "rule": "mass must be radially centred; edges stay dark and empty"
+  },
+  "layouts": [
+    {
+      "id": "01",
+      "name": "Centred mark",
+      "note": "chrome wordmark, radial glow, caption band"
+    },
+    {
+      "id": "02",
+      "name": "Aperture",
+      "note": "concentric rings, type cut through them"
+    },
+    {
+      "id": "03",
+      "name": "Glitch bands",
+      "note": "horizontal slices offset by a few cqw"
+    }
+  ],
+  "anti_patterns": [
+    "paper or cream ground",
+    "off-centre composition",
+    "four or more gradient stops",
+    "serif type"
+  ],
+  "verification": [
+    "composition is mirror-symmetric within 2cqw",
+    "background value <= 12%",
+    "exactly one highlight direction"
+  ],
+  "provenance": [
+    "poster_0026.jpg",
+    "poster_0037.jpg",
+    "poster_0046.jpg",
+    "poster_0049.jpg",
+    "poster_0055.jpg",
+    "poster_0062.jpg",
+    "poster_0074.jpg",
+    "poster_0094.jpg"
+  ],
+  "matrix_type": {
+    "enabled": true,
+    "scale_cqw": [
+      10,
+      15
+    ],
+    "cell_margin_pct": 7,
+    "shape": "dot",
+    "material": {
+      "on_cell": "solid ink",
+      "variation": [
+        "%9 == 0 -> donut: radial-gradient(paper 0 28%, ink 31%)",
+        "%6 == 0 -> specular split: linear-gradient(ang, ink 49%, #9a9a98 51%, ink)",
+        "%23 == 0 -> single accent cell"
+      ],
+      "off_cell": "rgba(ink,.22) at scale(.2)",
+      "rule": "every cell is drawn; off-cells are ghosted, never omitted"
+    }
+  }
+}

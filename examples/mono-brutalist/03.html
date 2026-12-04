@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>LOUDER — Subcity Records</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{background:#101010;display:grid;place-items:center;min-height:100dvh}
+  .sheet{
+    position:relative;width:min(96vw,1080px);aspect-ratio:4/5;
+    container-type:inline-size;overflow:hidden;
+    --ground:#F2F2EE; --ink:#0A0A0A; --accent:#A28F28;
+    background:var(--ground);color:var(--ink);
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:700;
+    -webkit-font-smoothing:antialiased;isolation:isolate;
+  }
+  .micro{font-size:1.05cqw;line-height:1.14;letter-spacing:.055em;text-transform:uppercase}
+
+  /* accent field, left column */
+  .field{position:absolute;left:0;top:0;width:26cqw;height:100%;background:var(--accent)}
+
+  /* vertical spine of micro type, reading bottom-up */
+  .spine{position:absolute;left:5.2cqw;bottom:4cqw;writing-mode:vertical-rl;
+    transform:rotate(180deg);font-size:1.05cqw;letter-spacing:.09em;text-transform:uppercase;
+    color:var(--ground)}
+
+  /* the cropped word — bleeds off the right trim */
+  .word{position:absolute;top:47cqw;left:38cqw;z-index:3;white-space:nowrap}
+  .word span{display:block;font-size:15cqw;line-height:.84;letter-spacing:-.03em;
+    text-transform:uppercase;margin-left:-.3cqw}
+
+  .kicker{position:absolute;left:4cqw;top:8cqw;width:18cqw;font-size:1.05cqw;
+    line-height:1.16;letter-spacing:.055em;text-transform:uppercase;font-weight:400}
+  .kicker b{display:block;font-size:2.6cqw;font-weight:700;line-height:.95;
+    letter-spacing:-.02em;margin-bottom:1.2cqw}
+
+  .rule{position:absolute;left:30cqw;right:4cqw;height:1px;background:var(--ink);top:39cqw}
+
+  .foot{position:absolute;left:30cqw;bottom:4cqw;display:flex;gap:7cqw;align-items:flex-end}
+  .foot b{display:block;font-size:1.3cqw;letter-spacing:.02em;text-transform:uppercase}
+  .foot span{display:block;font-size:1.05cqw;font-weight:400;line-height:1.34;
+    letter-spacing:.055em;text-transform:uppercase;margin-top:.45cqw}
+  .cat{position:absolute;right:4cqw;bottom:4cqw;font-size:1.05cqw;letter-spacing:.055em}
+
+  .grain{position:absolute;inset:0;z-index:50;pointer-events:none;mix-blend-mode:multiply;opacity:.30;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1.15' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/><feComponentTransfer><feFuncA type='linear' slope='0.3'/></feComponentTransfer></filter><rect width='220' height='220' filter='url(%23n)'/></svg>");
+    background-size:220px 220px}
+</style></head>
+<body><main class="sheet">
+
+  <div class="field"></div>
+  <div class="spine">Subcity Records · Night 004</div>
+
+  <div class="kicker">
+    <b>Four<br>hours<br>of it.</b>
+    Doors 23:00<br>Rotonde, Marseille
+  </div>
+
+  <div class="rule"></div>
+
+  <div class="word">
+    <span>Louder</span>
+  </div>
+
+  <div class="foot">
+    <div><b>Sat 02.05.26</b><span>23:00 — 05:00<br>Rotonde, 4e</span></div>
+    <div><b>Line-up</b><span>Hantou<br>Brik &amp; Sela<br>Yusra</span></div>
+  </div>
+  <div class="cat">SC—004</div>
+
+  <div class="grain"></div>
+</main></body></html>

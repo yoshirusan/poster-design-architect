@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>KOLBEN 02 — Product launch</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{background:#101010;display:grid;place-items:center;min-height:100dvh}
+  .sheet{
+    position:relative;width:min(94vw,1000px);aspect-ratio:4/5;
+    container-type:inline-size;overflow:hidden;isolation:isolate;
+    --ground:#E8E8E7; --ink:#0A0A0B;
+    --orange:#E05133; --blue:#366BBC; --pink:#CB999A;
+    background:var(--orange);color:var(--ink);
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:700;
+    -webkit-font-smoothing:antialiased;
+  }
+  /* one hero form, >=35% of the sheet */
+  .hero{position:absolute;left:8cqw;top:16cqw;width:84cqw;height:84cqw;z-index:2;
+    border-radius:50%;background:var(--ground)}
+  .cut{position:absolute;left:8cqw;top:58cqw;width:84cqw;height:42cqw;
+    background:var(--orange);z-index:3}
+  .ring{position:absolute;left:26cqw;top:34cqw;width:48cqw;height:48cqw;z-index:4;
+    border-radius:50%;border:5.5cqw solid var(--blue)}
+
+  .top{position:absolute;left:4cqw;top:3.6cqw;right:4cqw;z-index:8;
+    display:flex;justify-content:space-between;font-size:1.1cqw;
+    letter-spacing:.11em;text-transform:uppercase;line-height:1.5}
+
+  h1{position:absolute;left:3.6cqw;top:4.5cqw;z-index:8;font-size:12cqw;
+    line-height:.84;letter-spacing:-.04em;text-transform:uppercase;margin-left:-.3cqw}
+  h1 span{display:block}
+
+  .kicker{position:absolute;left:4cqw;top:26cqw;z-index:8;width:30cqw;
+    font-size:1.2cqw;line-height:1.45;letter-spacing:.03em;
+    text-transform:uppercase;font-weight:400}
+
+  .spec{position:absolute;left:4cqw;bottom:3.6cqw;z-index:8;width:44cqw}
+  .spec h2{font-size:2.4cqw;line-height:1;letter-spacing:-.025em;
+    text-transform:uppercase;margin-bottom:1cqw}
+  .spec p{font-size:1.05cqw;line-height:1.55;letter-spacing:.045em;
+    text-transform:uppercase;font-weight:400}
+  .spec b{font-weight:700}
+
+  .price{position:absolute;right:4cqw;bottom:3.6cqw;z-index:8;text-align:right}
+  .price b{display:block;font-size:4.4cqw;line-height:.9;letter-spacing:-.035em}
+  .price span{display:block;font-size:1.05cqw;letter-spacing:.08em;
+    text-transform:uppercase;font-weight:400;margin-top:.8cqw}
+
+  .badge{position:absolute;right:4cqw;top:4cqw;z-index:8;width:12cqw;height:12cqw;
+    border-radius:50%;background:var(--ink);color:var(--ground);
+    display:grid;place-items:center;text-align:center;
+    font-size:.92cqw;line-height:1.25;letter-spacing:.08em;text-transform:uppercase}
+
+  .grain{position:absolute;inset:0;z-index:50;pointer-events:none;mix-blend-mode:multiply;opacity:.22;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/><feComponentTransfer><feFuncA type='linear' slope='0.3'/></feComponentTransfer></filter><rect width='220' height='220' filter='url(%23n)'/></svg>");
+    background-size:220px 220px}
+</style></head>
+<body><main class="sheet">
+  <div class="hero"></div>
+  <div class="cut"></div>
+  <div class="ring"></div>
+
+  <div class="top"><span>Kolben</span><span>Object 02 · Aluminium</span></div>
+
+  <h1><span>Kol</span><span>ben</span></h1>
+  <div class="kicker">A lamp that hangs from<br>nothing in particular</div>
+
+  <div class="badge">Ships<br>June<br>2026</div>
+
+  <div class="spec">
+    <h2>Anodised, 420 mm</h2>
+    <p><b>Body</b> turned aluminium, 2 mm<br>
+       <b>Diffuser</b> opal PMMA ring<br>
+       <b>Light</b> 2 700 K, 820 lm, dimmable<br>
+       <b>Cable</b> 3 m textile, black</p>
+  </div>
+
+  <div class="price"><b>€ 340</b><span>Pre-order from 12.05<br>kolben.studio</span></div>
+
+  <div class="grain"></div>
+</main></body></html>

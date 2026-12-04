@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>RESONANT — Sound Art, Berlin</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{background:#101010;display:grid;place-items:center;min-height:100dvh}
+  .sheet{
+    position:relative;width:min(94vw,1000px);aspect-ratio:1/1;
+    container-type:inline-size;overflow:hidden;isolation:isolate;
+    --ground:#ECECEC; --ink:#050606; --accent:#D54C34; --ghost:rgba(5,6,6,.20);
+    background:var(--ground);color:var(--ink);
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .micro{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-weight:400;
+    font-size:0.82cqw;line-height:1.08;letter-spacing:.055em;text-transform:uppercase}
+  .top{position:absolute;left:4.4cqw;right:4.4cqw;top:4.2cqw;display:grid;
+    grid-template-columns:repeat(3,1fr)}
+  .top>div:nth-child(3){text-align:right}
+  .rule{position:absolute;left:4.4cqw;right:4.4cqw;height:1px;background:var(--ink);opacity:.85}
+
+  /* the wordmark: two stacked matrices, 23 cells wide each */
+  .mx{position:absolute;left:4.4cqw;width:91.2cqw;display:grid;gap:0}
+  .m1{top:11cqw}
+  .m2{top:43.5cqw}
+  .mx i{display:block;aspect-ratio:1/1;border-radius:50%;margin:9%}
+
+  .cap{position:absolute;left:4.4cqw;right:4.4cqw;top:71.6cqw;display:flex;
+    justify-content:space-between}
+  .cap span:last-child{text-align:right}
+
+  /* halftone ramp that encodes the programme, not decoration */
+  .scale{position:absolute;left:4.4cqw;top:76.4cqw;display:flex;gap:1.1cqw}
+  .step{width:11.6cqw}
+  .step .dots{height:7.2cqw;background-color:var(--ground);
+    background-image:radial-gradient(circle at 50% 50%,var(--ink) var(--r),transparent var(--r));
+    background-size:.8cqw .8cqw}
+  .step:last-child .dots{background-color:var(--ink);
+    background-image:radial-gradient(circle at 50% 50%,var(--ground) var(--r),transparent var(--r))}
+  .step p{margin-top:.55cqw}
+
+  .foot{position:absolute;left:4.4cqw;right:4.4cqw;bottom:4.2cqw;
+    display:grid;grid-template-columns:repeat(4,1fr);gap:0 2.2cqw;
+    border-top:1px solid var(--ink);padding-top:1.1cqw}
+  .foot b{display:block;font-size:1.25cqw;line-height:1.1;letter-spacing:-.005em;
+    text-transform:uppercase;margin-bottom:.6cqw}
+  .foot .micro{font-size:0.78cqw;line-height:1.14}
+
+  .scribble{position:absolute;inset:0;pointer-events:none;z-index:4;overflow:visible}
+  .reg{position:absolute;width:1.2cqw;height:1.2cqw}
+  .reg.a{left:2.2cqw;top:2.2cqw;background:var(--ghost)}
+  .reg.b{left:2.2cqw;top:69.5cqw;background:#8d8d8a}
+  .reg.c{right:2.2cqw;top:69.5cqw;background:var(--ink)}
+
+  .grain{position:absolute;inset:0;z-index:50;pointer-events:none;mix-blend-mode:multiply;opacity:.34;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/><feComponentTransfer><feFuncA type='linear' slope='0.3'/></feComponentTransfer></filter><rect width='220' height='220' filter='url(%23n)'/></svg>");
+    background-size:220px 220px}
+</style></head>
+<body><main class="sheet">
+
+  <div class="top micro">
+    <div>Resonant<br>Festival für Klangkunst</div>
+    <div>Berlin — 04 / 13 September 2026<br>Kunstquartier Bethanien</div>
+    <div>No. 09<br>Edition / 1 400</div>
+  </div>
+  <div class="rule" style="top:9.6cqw"></div>
+
+  <div class="mx m1" id="m1"></div>
+  <div class="mx m2" id="m2"></div>
+
+  <svg class="scribble" width="100%" height="100%" viewBox="0 0 1000 1000" aria-hidden="true">
+    <path d="M690 402C760 352 880 372 856 424S690 486 756 442S896 404 842 470"
+          fill="none" stroke="#050606" stroke-width="1.2" opacity=".75"/>
+    <path d="M96 690C230 640 330 726 436 690" fill="none"
+          stroke="#D54C34" stroke-width="2" opacity=".9"/>
+    <circle cx="436" cy="690" r="4.5" fill="#D54C34"/>
+  </svg>
+
+  <div class="cap micro">
+    <span>Nine days / four rooms / one listening bar</span>
+    <span>Installations · concerts · a permanent low-frequency room</span>
+  </div>
+
+  <div class="scale">
+    <div class="step"><div class="dots" style="--r:0.7px"></div><p class="micro">Quiet</p></div>
+    <div class="step"><div class="dots" style="--r:1.4px"></div><p class="micro">Room tone</p></div>
+    <div class="step"><div class="dots" style="--r:2.1px"></div><p class="micro">Ensemble</p></div>
+    <div class="step"><div class="dots" style="--r:2.8px"></div><p class="micro">Amplified</p></div>
+    <div class="step"><div class="dots" style="--r:3.4px"></div><p class="micro">Threshold</p></div>
+  </div>
+
+  <div class="foot">
+    <div><b>Tickets</b><span class="micro">€ 24 / 12 conc.<br>Nine-day pass<br>resonant.berlin</span></div>
+    <div><b>Venue</b><span class="micro">Mariannenplatz 2<br>10997 Berlin<br>U1 Kottbusser Tor</span></div>
+    <div><b>Access</b><span class="micro">Step-free<br>Quiet hours 12—14<br>Wheelchair WCs</span></div>
+    <div><b>Programme</b><span class="micro">Mireia Coll · Yusra<br>Hantou · Ostroga<br>+ 22 artists</span></div>
+  </div>
+
+  <i class="reg a"></i><i class="reg b"></i><i class="reg c"></i>
+  <div class="grain"></div>
+
+<script>
+const GL={
+ A:['01110','10001','10001','11111','10001','10001','10001'],
+ C:['01110','10001','10000','10000','10000','10001','01110'],
+ E:['11111','10000','10000','11110','10000','10000','11111'],
+ N:['10001','11001','10101','10011','10001','10001','10001'],
+ O:['01110','10001','10001','10001','10001','10001','01110'],
+ R:['11110','10001','10001','11110','10100','10010','10001'],
+ S:['01111','10000','10000','01110','00001','00001','11110'],
+ T:['11111','00100','00100','00100','00100','00100','00100']};
+const ink='#050606', paper='#ECECEC', accent='#D54C34';
+const hash=n=>{let h=Math.imul(n+1,2654435761)>>>0;h^=h>>>15;h=Math.imul(h,2246822519)>>>0;h^=h>>>13;return h>>>0;};
+function matrix(el,word,seed){
+  const on=[];
+  for(let r=0;r<7;r++)for(let i=0;i<word.length;i++){
+    const row=GL[word[i]][r];
+    for(let c=0;c<5;c++)on.push(row[c]==='1');
+    if(i<word.length-1)on.push(false);
+  }
+  const cols=on.length/7;
+  el.style.gridTemplateColumns=`repeat(${cols},1fr)`;
+  el.innerHTML=on.map((v,k)=>{
+    if(!v)return `<i style="background:rgba(5,6,6,.18);transform:scale(.18)"></i>`;
+    const h=hash(k+seed);
+    let s;
+    if(h%9===0)      s=`background:radial-gradient(circle,${paper} 0 28%,${ink} 31%)`;
+    else if(h%6===0){const a=15+(h>>>8)%150;
+                     s=`background:linear-gradient(${a}deg,${ink} 49%,#9a9a98 49%,#9a9a98 51%,${ink} 51%)`;}
+    else if(h%23===0)s=`background:${accent}`;
+    else             s=`background:${ink}`;
+    return `<i style="${s}"></i>`;
+  }).join('');
+}
+matrix(document.getElementById('m1'),'RESO',11);
+matrix(document.getElementById('m2'),'NANT',29);
+</script>
+</main></body></html>

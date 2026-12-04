@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Concrete is a slow material — Ana Ferreira, ETH Zürich</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{background:#101010;display:grid;place-items:center;min-height:100dvh}
+  .sheet{
+    position:relative;width:min(96vw,1080px);aspect-ratio:4/5;
+    container-type:inline-size;overflow:hidden;
+    --ground:#F2F2EE; --ink:#0A0A0A; --accent:#A28F28;
+    background:var(--ground);color:var(--ink);
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:700;
+    -webkit-font-smoothing:antialiased;isolation:isolate;
+  }
+  .micro{font-size:1.05cqw;line-height:1.14;letter-spacing:.055em;text-transform:uppercase}
+  .tl{position:absolute;top:4cqw;left:4cqw}
+  .tr{position:absolute;top:4cqw;right:4cqw;text-align:right}
+  .vr{position:absolute;top:4cqw;right:12cqw;width:1px;height:9cqw;background:var(--ink)}
+
+  .stack{position:absolute;top:30cqw;left:3.6cqw}
+  .stack p{text-transform:uppercase;letter-spacing:-.024em}
+  .l1{font-size:15cqw;line-height:.845;margin-left:-.3cqw}
+  .l2{font-size:11cqw;line-height:.87;margin-top:.4cqw}
+  .l3{font-size:15cqw;line-height:.845;margin-top:.9cqw;margin-left:-.3cqw}
+  .l3 em{font-style:normal;color:var(--accent)}
+
+  .rule{position:absolute;left:4cqw;right:4cqw;height:1px;background:var(--ink)}
+  .r1{top:72.5cqw}
+
+  .foot{position:absolute;left:4cqw;bottom:4cqw;display:flex;gap:9cqw;align-items:flex-end}
+  .foot b{display:block;font-size:1.35cqw;letter-spacing:.02em;text-transform:uppercase}
+  .foot span{display:block;font-size:1.05cqw;font-weight:400;line-height:1.35;
+    letter-spacing:.055em;text-transform:uppercase;margin-top:.5cqw}
+  .num{position:absolute;right:4cqw;bottom:4cqw;font-size:1.05cqw;letter-spacing:.055em}
+
+  .grain{position:absolute;inset:0;z-index:50;pointer-events:none;mix-blend-mode:multiply;opacity:.30;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1.15' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/><feComponentTransfer><feFuncA type='linear' slope='0.3'/></feComponentTransfer></filter><rect width='220' height='220' filter='url(%23n)'/></svg>");
+    background-size:220px 220px}
+</style></head>
+<body><main class="sheet">
+
+  <div class="micro tl">ETH Zürich<br>Departement Architektur</div>
+  <div class="micro tr">Vortrag 07<br>Reihe: Langsam Bauen</div>
+  <div class="vr"></div>
+
+  <div class="stack">
+    <p class="l1">Concrete</p>
+    <p class="l2">Is a slow</p>
+    <p class="l3">Mat<em>erial</em></p>
+  </div>
+
+  <div class="rule r1"></div>
+
+  <div class="foot">
+    <div><b>Ana Ferreira</b><span>Professorin für<br>Konstruktion, Porto</span></div>
+    <div><b>14.03.26</b><span>19:30 Uhr<br>Hörsaal B, ETH Hönggerberg</span></div>
+    <div><b>Eintritt frei</b><span>Keine Anmeldung<br>Barrierefreier Zugang</span></div>
+  </div>
+  <div class="num">01 / 07</div>
+
+  <div class="grain"></div>
+</main></body></html>

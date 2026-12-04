@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Quiet Objects — Galerie Nord</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{background:#101010;display:grid;place-items:center;min-height:100dvh}
+  .sheet{
+    position:relative;width:min(94vw,1000px);aspect-ratio:4/5;
+    container-type:inline-size;overflow:hidden;isolation:isolate;
+    --ground:#E9E7E4; --ink:#151613; --y:#EDC02F; --r:#D43123; --bl:#667D9F;
+    background:var(--ground);color:var(--ink);
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .micro{font-size:.85cqw;line-height:1.45;letter-spacing:.045em;
+    text-transform:uppercase;font-weight:400}
+
+  .f1{position:absolute;left:9cqw;top:16cqw;width:40cqw;height:40cqw;background:var(--y)}
+  .f2{position:absolute;right:8cqw;top:34cqw;width:26cqw;height:26cqw;background:var(--bl);
+    border-radius:50%}
+  .f3{position:absolute;left:22cqw;bottom:12cqw;width:34cqw;height:10cqw;background:var(--r)}
+  .f4{position:absolute;right:8cqw;bottom:34cqw;width:14cqw;height:34cqw;background:var(--ink)}
+
+  .tl{position:absolute;left:9cqw;top:8cqw}
+  .tr{position:absolute;right:8cqw;top:8cqw;text-align:right}
+
+  h1{position:absolute;left:8.6cqw;top:58cqw;font-size:6.4cqw;line-height:1.02;
+    letter-spacing:-.022em;text-transform:uppercase;font-weight:700;margin-left:-.18cqw}
+  h1 em{font-style:normal;font-weight:400}
+
+  .bl{position:absolute;left:9cqw;bottom:8cqw;width:30cqw}
+  .br{position:absolute;right:8cqw;bottom:8cqw;width:26cqw;text-align:right}
+
+  /* small dot-matrix ornament, 3cqw cells */
+  .mx{position:absolute;right:8cqw;top:16cqw;display:grid;gap:0}
+  .mx i{display:block;aspect-ratio:1/1;border-radius:50%;margin:14%}
+
+  .grain{position:absolute;inset:0;z-index:50;pointer-events:none;mix-blend-mode:multiply;opacity:.10;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1.25' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/><feComponentTransfer><feFuncA type='linear' slope='0.3'/></feComponentTransfer></filter><rect width='220' height='220' filter='url(%23n)'/></svg>");
+    background-size:220px 220px}
+</style></head>
+<body><main class="sheet">
+
+  <div class="f1"></div>
+  <div class="f2"></div>
+  <div class="f3"></div>
+  <div class="f4"></div>
+  <div class="mx" id="mx"></div>
+
+  <div class="tl micro">Galerie Nord<br>Ausstellung 14</div>
+  <div class="tr micro">18.04 — 07.06.26<br>Eröffnung 18.04, 18:00</div>
+
+  <h1>Quiet<br><em>objects</em></h1>
+
+  <div class="bl micro">Mireia Coll<br>Ana Ferreira<br>Hantou<br><br>Nine works in wood,<br>plaster and cloth.</div>
+  <div class="br micro">Dienstag—Sonntag 11—18<br>Donnerstag bis 21<br>Eintritt frei<br><br>galerie-nord.ch</div>
+
+  <div class="grain"></div>
+
+<script>
+const GL={
+ A:['01110','10001','10001','11111','10001','10001','10001'],
+ I:['01110','00100','00100','00100','00100','00100','01110'],
+ N:['10001','11001','10101','10011','10001','10001','10001'],
+ O:['01110','10001','10001','10001','10001','10001','01110'],
+ R:['11110','10001','10001','11110','10100','10010','10001'],
+ S:['01111','10000','10000','01110','00001','00001','11110'],
+ T:['11111','00100','00100','00100','00100','00100','00100']};
+const ink='#151613';
+const hash=n=>{let h=Math.imul(n+1,2654435761)>>>0;h^=h>>>15;h=Math.imul(h,2246822519)>>>0;h^=h>>>13;return h>>>0;};
+const word='NORTH';
+const on=[];
+for(let r=0;r<7;r++)for(let i=0;i<word.length;i++){
+  const row=GL[word[i]][r];
+  for(let c=0;c<5;c++)on.push(row[c]==='1');
+  if(i<word.length-1)on.push(false);
+}
+const el=document.getElementById('mx');
+el.style.gridTemplateColumns=`repeat(${on.length/7},1fr)`;
+el.style.width='30cqw';
+el.innerHTML=on.map((v,k)=>{
+  if(!v)return `<i style="background:rgba(21,22,19,.13);transform:scale(.28)"></i>`;
+  const h=hash(k+5);
+  const s = h%11===0 ? `background:radial-gradient(circle,#E9E7E4 0 26%,${ink} 30%)`
+                     : `background:${ink}`;
+  return `<i style="${s}"></i>`;
+}).join('');
+</script>
+</main></body></html>

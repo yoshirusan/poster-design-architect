@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Nine Short Essays — Chão Editora</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{background:#101010;display:grid;place-items:center;min-height:100dvh}
+  .sheet{
+    position:relative;width:min(94vw,1000px);aspect-ratio:4/5;
+    container-type:inline-size;overflow:hidden;isolation:isolate;
+    --ground:#E9E7E4; --ink:#151613; --y:#EDC02F; --r:#D43123; --bl:#667D9F;
+    background:var(--ground);color:var(--ink);
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .micro{font-size:.85cqw;line-height:1.45;letter-spacing:.045em;
+    text-transform:uppercase;font-weight:400}
+
+  /* two rectangles refusing to align */
+  .b1{position:absolute;left:12cqw;top:12cqw;width:46cqw;height:34cqw;background:var(--ink)}
+  .b2{position:absolute;left:22cqw;top:30cqw;width:46cqw;height:34cqw;background:var(--y);
+    mix-blend-mode:multiply}
+  .b3{position:absolute;right:10cqw;bottom:26cqw;width:12cqw;height:26cqw;background:var(--r)}
+
+  .tl{position:absolute;left:10cqw;top:7.6cqw}
+  .tr{position:absolute;right:10cqw;top:7.6cqw;text-align:right}
+
+  h1{position:absolute;left:9.6cqw;top:56cqw;font-size:6.2cqw;line-height:1.02;
+    letter-spacing:-.024em;text-transform:uppercase;font-weight:700;margin-left:-.18cqw;
+    color:var(--ground);mix-blend-mode:difference;z-index:5}
+  h1 em{font-style:normal;font-weight:400}
+
+  .bl{position:absolute;left:10cqw;bottom:9cqw;width:32cqw}
+  .bl b{display:block;font-size:1.5cqw;line-height:1.2;letter-spacing:-.005em;
+    margin-bottom:.8cqw}
+  .br{position:absolute;right:10cqw;bottom:9cqw;width:26cqw;text-align:right}
+
+  .grain{position:absolute;inset:0;z-index:50;pointer-events:none;mix-blend-mode:multiply;opacity:.10;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1.25' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/><feComponentTransfer><feFuncA type='linear' slope='0.3'/></feComponentTransfer></filter><rect width='220' height='220' filter='url(%23n)'/></svg>");
+    background-size:220px 220px}
+</style></head>
+<body><main class="sheet">
+
+  <div class="b1"></div>
+  <div class="b2"></div>
+  <div class="b3"></div>
+
+  <div class="tl micro">Chão Editora<br>Porto</div>
+  <div class="tr micro">Outubro 2026<br>Primeira edição</div>
+
+  <h1>Nine<br>short<br><em>essays</em><br>on air</h1>
+
+  <div class="bl">
+    <b>Mireia Coll</b>
+    <div class="micro">Ensaio · 148 pp<br>15 × 21 cm · 18 €<br>Lançamento 09.10, 19:00<br>Livraria Ferro, Porto</div>
+  </div>
+  <div class="br micro">Com um posfácio<br>de Ana Ferreira<br><br>chão.pt<br>ISBN 978-989-…</div>
+
+  <div class="grain"></div>
+</main></body></html>

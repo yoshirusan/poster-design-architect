@@ -1,0 +1,251 @@
+{
+  "slug": "system-microtype",
+  "name": "System Microtype",
+  "cluster": 9,
+  "corpus_n": 74,
+  "one_liner": "Everything is small, except one thing that is enormous.",
+  "use_when": [
+    "research and academic posters",
+    "design systems documentation",
+    "opinion and essay posters",
+    "data and policy communication"
+  ],
+  "avoid_when": [
+    "event promotion",
+    "anything that must be read at distance"
+  ],
+  "measured": {
+    "whitespace_pct": 49.5,
+    "colours_median": 5.0,
+    "contrast_median": 10.51,
+    "sat_p90_median": 0.149,
+    "mono_pct": 58.1,
+    "light_ground_pct": 45.9,
+    "edge_density": 0.0861,
+    "texture": 0.784,
+    "symmetry": {
+      "h": 0.784,
+      "v": 0.782
+    },
+    "aspect": {
+      "median": 1.0,
+      "portrait": 0.459,
+      "squareish": 0.514,
+      "landscape": 0.027
+    },
+    "mass_zone": {
+      "top": 0.497,
+      "middle": 0.533,
+      "bottom": 0.498,
+      "left": 0.503,
+      "centre": 0.577,
+      "right": 0.479
+    },
+    "corpus_palette": [
+      "#090A0A",
+      "#EEEEED",
+      "#C9C8C6",
+      "#363639",
+      "#7B8C7E",
+      "#E04F2E"
+    ],
+    "corpus_accents": [
+      "#050607",
+      "#DF4E2E",
+      "#476658",
+      "#B6A6B0"
+    ],
+    "mass_grid_5x7": [
+      [
+        0.395,
+        0.539,
+        0.55,
+        0.532,
+        0.523,
+        0.491,
+        0.374
+      ],
+      [
+        0.378,
+        0.567,
+        0.594,
+        0.591,
+        0.568,
+        0.513,
+        0.343
+      ],
+      [
+        0.396,
+        0.589,
+        0.601,
+        0.62,
+        0.605,
+        0.553,
+        0.366
+      ],
+      [
+        0.384,
+        0.57,
+        0.6,
+        0.64,
+        0.619,
+        0.544,
+        0.362
+      ],
+      [
+        0.342,
+        0.51,
+        0.536,
+        0.545,
+        0.532,
+        0.472,
+        0.323
+      ]
+    ]
+  },
+  "geometry": {
+    "aspect": "1:1",
+    "margin_cqw": [
+      4,
+      6
+    ],
+    "grid": {
+      "cols": 12,
+      "rows": 12
+    },
+    "align": "justified columns plus one flush-left hero"
+  },
+  "colour": {
+    "ground": "#EEEEED",
+    "ink": "#090A0A",
+    "accent": [
+      "#DF4E2E"
+    ],
+    "accent_policy": "a single accent, typically one word or one rule",
+    "max_colours": 2,
+    "contrast_target": ">= 10:1",
+    "forbidden": [
+      "imagery",
+      "large colour fields",
+      "centred composition"
+    ]
+  },
+  "type": {
+    "display": {
+      "stack": "\"Helvetica Neue\", Helvetica, Arial, sans-serif",
+      "case": "upper",
+      "weight": 700,
+      "size_cqw": [
+        9,
+        15
+      ],
+      "leading": [
+        0.82,
+        0.9
+      ],
+      "tracking": [
+        -0.035,
+        -0.02
+      ]
+    },
+    "micro": {
+      "stack": "\"Helvetica Neue\", Helvetica, Arial, sans-serif",
+      "case": "upper",
+      "weight": 400,
+      "size_cqw": [
+        0.6,
+        0.85
+      ],
+      "leading": [
+        1.05,
+        1.18
+      ],
+      "tracking": [
+        0,
+        0.02
+      ],
+      "rule": "uppercase micro type is set tight — 1.05-1.18 leading, never 1.3+. Loose micro leading is the single fastest way to make a poster look like a wireframe."
+    },
+    "scale_ratio": 20,
+    "max_chars": {
+      "display": 16,
+      "micro": 38
+    },
+    "hierarchy": "one hero word plus 3-6 justified micro columns"
+  },
+  "texture": {
+    "grain": {
+      "opacity": 0.16,
+      "base_frequency": 1.2,
+      "blend": "multiply"
+    },
+    "halftone": null
+  },
+  "mass": {
+    "whitespace_pct": [
+      44,
+      56
+    ],
+    "centre_bias": "centre",
+    "rule": "micro type must occupy a recognisable rectangular block, never fill the sheet"
+  },
+  "layouts": [
+    {
+      "id": "01",
+      "name": "Hero word + columns",
+      "note": "huge word, 3 justified micro columns"
+    },
+    {
+      "id": "02",
+      "name": "Rule table",
+      "note": "hairlines, dates, a single statement"
+    },
+    {
+      "id": "03",
+      "name": "Corner spine",
+      "note": "micro type hugging two edges, void elsewhere"
+    }
+  ],
+  "anti_patterns": [
+    "images",
+    "colour fields",
+    "centred type",
+    "any type above 16cqw",
+    "rounded forms"
+  ],
+  "verification": [
+    "micro type runs justified with no orphan line",
+    "exactly one display size",
+    "micro block width 18-30cqw",
+    "rules are 1px at any scale"
+  ],
+  "provenance": [
+    "poster_0004.jpg",
+    "poster_0028.jpg",
+    "poster_0038.jpg",
+    "poster_0043.jpg",
+    "poster_0045.jpg",
+    "poster_0070.jpg",
+    "poster_0072.jpg",
+    "poster_0077.jpg"
+  ],
+  "matrix_type": {
+    "enabled": true,
+    "scale_cqw": [
+      9,
+      14
+    ],
+    "cell_margin_pct": 11,
+    "shape": "dot",
+    "material": {
+      "on_cell": "solid ink",
+      "variation": [
+        "%9 == 0 -> donut: radial-gradient(paper 0 28%, ink 31%)",
+        "%6 == 0 -> specular split: linear-gradient(ang, ink 49%, #9a9a98 51%, ink)",
+        "%23 == 0 -> single accent cell"
+      ],
+      "off_cell": "rgba(ink,.22) at scale(.2)",
+      "rule": "every cell is drawn; off-cells are ghosted, never omitted"
+    }
+  }
+}

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>A Small Kitchen — Book Launch</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{background:#101010;display:grid;place-items:center;min-height:100dvh}
+  .sheet{
+    position:relative;width:min(94vw,1000px);aspect-ratio:4/5;
+    container-type:inline-size;overflow:hidden;isolation:isolate;
+    --ground:#E9EAE5; --ink:#0A0B0C; --tan:#D6B68A; --teal:#47696B; --red:#D5513A;
+    background:var(--ground);color:var(--ink);
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .micro{font-size:.85cqw;line-height:1.42;letter-spacing:.05em;
+    text-transform:uppercase;font-weight:400}
+
+  .art{position:absolute;left:8cqw;right:8cqw;top:20cqw;height:48cqw}
+  .art svg{width:100%;height:100%;display:block}
+
+  .tl{position:absolute;left:8cqw;top:8cqw;display:flex;gap:3cqw}
+  .tr{position:absolute;right:8cqw;top:8cqw;text-align:right}
+
+  h1{position:absolute;left:8cqw;right:8cqw;top:70cqw;text-align:center;
+    font-size:5.4cqw;line-height:1.04;letter-spacing:-.022em;
+    text-transform:uppercase;font-weight:700;margin-left:-.1cqw}
+  h1 em{font-style:normal;font-weight:400}
+
+  .foot{position:absolute;left:8cqw;right:8cqw;bottom:8cqw;display:flex;
+    justify-content:space-between;align-items:flex-end;
+    border-top:1px solid var(--ink);padding-top:1.2cqw}
+  .foot b{display:block;font-size:1.25cqw;line-height:1.2;letter-spacing:-.005em;
+    margin-bottom:.5cqw}
+
+  .grain{position:absolute;inset:0;z-index:50;pointer-events:none;mix-blend-mode:multiply;opacity:.12;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/><feComponentTransfer><feFuncA type='linear' slope='0.3'/></feComponentTransfer></filter><rect width='220' height='220' filter='url(%23n)'/></svg>");
+    background-size:220px 220px}
+</style></head>
+<body><main class="sheet">
+
+  <div class="tl micro"><span>Chão Editora<br>Porto · 2026</span><span>Cooking<br>No. 12</span></div>
+  <div class="tr micro">Launch<br>Thu 12.03.26</div>
+
+  <div class="art">
+    <svg viewBox="0 0 200 130" aria-label="A table with a bowl, a glass and a plant">
+      <!-- wall band -->
+      <rect x="0" y="0" width="200" height="86" fill="#E9EAE5"/>
+      <rect x="0" y="62" width="200" height="24" fill="#D6B68A"/>
+      <!-- table -->
+      <rect x="14" y="86" width="172" height="7" fill="#0A0B0C"/>
+      <rect x="26" y="93" width="5" height="30" fill="#0A0B0C"/>
+      <rect x="169" y="93" width="5" height="30" fill="#0A0B0C"/>
+      <!-- plant -->
+      <path d="M142 86c-3-16 2-26 2-26s1 10 6 26z" fill="#47696B"/>
+      <path d="M144 86c-8-12-16-14-16-14s8 2 14 10z" fill="#47696B"/>
+      <path d="M144 86c9-11 17-12 17-12s-8 1-15 8z" fill="#47696B"/>
+      <path d="M138 86h13l-2 9h-9z" fill="#D5513A"/>
+      <!-- bowl -->
+      <path d="M64 86c-1-10 6-16 16-16s17 6 16 16z" fill="#D5513A"/>
+      <ellipse cx="80" cy="70" rx="16" ry="4.4" fill="#0A0B0C" opacity=".9"/>
+      <!-- glass -->
+      <rect x="104" y="60" width="12" height="26" fill="none" stroke="#0A0B0C" stroke-width="2.1"/>
+      <rect x="104" y="73" width="12" height="13" fill="#0A0B0C"/>
+      <!-- second small bowl -->
+      <path d="M120 86c0-5 4-8 9-8s9 3 9 8z" fill="#0A0B0C" opacity=".16"/>
+      <!-- sun -->
+      <circle cx="38" cy="30" r="15" fill="#D5513A" opacity=".28"/>
+    </svg>
+  </div>
+
+  <h1>A small<br><em>kitchen</em></h1>
+
+  <div class="foot">
+    <div><b>Mireia Coll</b>
+      <span class="micro">88 recipes, one room<br>224 pp · 24 €</span></div>
+    <div class="micro" style="text-align:center">19:00 · Livraria Ferro<br>Rua da Boavista 71, Porto</div>
+    <div style="text-align:right"><b>Free</b>
+      <span class="micro">No booking<br>chão.pt</span></div>
+  </div>
+
+  <div class="grain"></div>
+</main></body></html>

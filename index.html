@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Poster Design Architect — 10 measured styles, 30 posters</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{--paper:#EFEFEA;--ink:#121211;--muted:#6C6C66;--line:#D3D3CC;--accent:#D5513A}
+  body{background:var(--paper);color:var(--ink);
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;line-height:1.4}
+  .wrap{max-width:1180px;margin:0 auto;padding:56px 28px 96px}
+  header.top{border-bottom:1px solid var(--ink);padding-bottom:26px;margin-bottom:14px;
+    display:grid;grid-template-columns:1.6fr 1fr;gap:28px;align-items:end}
+  h1{font-size:clamp(30px,5.2vw,62px);line-height:.94;letter-spacing:-.032em;
+    text-transform:uppercase;font-weight:700}
+  h1 em{font-style:normal;color:var(--accent)}
+  .lede{font-size:14px;line-height:1.5;color:var(--muted);max-width:42ch}
+  .lede b{color:var(--ink)}
+  .statrow{display:flex;gap:34px;padding:18px 0 46px;flex-wrap:wrap;
+    border-bottom:1px solid var(--line);margin-bottom:46px}
+  .stat b{display:block;font-size:26px;letter-spacing:-.02em;line-height:1}
+  .stat span{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10.5px;
+    letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .style{border-top:1px solid var(--line);padding:26px 0 34px}
+  .head{display:grid;grid-template-columns:52px minmax(0,1.5fr) minmax(0,1fr);
+    gap:24px;align-items:start;margin-bottom:18px}
+  .idx{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;
+    letter-spacing:.12em;color:var(--muted);padding-top:6px}
+  .name h2{font-size:23px;letter-spacing:-.018em;text-transform:uppercase;
+    font-weight:700;line-height:1.05}
+  .one{font-size:13px;color:var(--muted);margin-top:5px;max-width:46ch}
+  .meta{display:flex;flex-direction:column;gap:3px;font-family:ui-monospace,Menlo,Consolas,monospace;
+    font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+  .meta b{color:var(--ink);font-weight:700}
+  .spec{margin-top:6px;color:var(--ink);text-decoration:none;
+    border-bottom:1px solid var(--ink);align-self:flex-start}
+  .spec:hover{color:var(--accent);border-color:var(--accent)}
+  .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .tile{position:relative;display:block;background:#E4E4DF;overflow:hidden;
+    box-shadow:0 1px 0 rgba(0,0,0,.08)}
+  .tile img{display:block;width:100%;height:auto;transition:transform .5s ease}
+  .tile:hover img{transform:scale(1.018)}
+  .tn{position:absolute;left:7px;bottom:6px;font-family:ui-monospace,Menlo,Consolas,monospace;
+    font-size:9.5px;letter-spacing:.1em;color:var(--ink);
+    background:var(--paper);padding:1px 4px}
+  footer{border-top:1px solid var(--ink);margin-top:44px;padding-top:22px;
+    display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;
+    font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10.5px;
+    letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+  footer a{color:var(--ink)}
+  @media(max-width:860px){
+    .head{grid-template-columns:1fr}
+    .idx{padding-top:0}
+    header.top{grid-template-columns:1fr}
+    .tiles{grid-template-columns:repeat(2,1fr)}
+  }
+</style></head><body>
+<div class="wrap">
+
+  <header class="top">
+    <h1>Poster design<br><em>architect</em></h1>
+    <p class="lede">Ten style families derived from a <b>1 000-poster corpus</b> by
+      CLIP embedding and k-means clustering, each specified with numbers rather than
+      adjectives. Thirty reference posters, all zero-dependency HTML/CSS/SVG.</p>
+  </header>
+
+  <div class="statrow">
+    <div class="stat"><b>1 000</b><span>posters analysed</span></div>
+    <div class="stat"><b>512-d</b><span>CLIP embedding</span></div>
+    <div class="stat"><b>12</b><span>clusters found</span></div>
+    <div class="stat"><b>10</b><span>styles shipped</span></div>
+    <div class="stat"><b>30</b><span>reference posters</span></div>
+    <div class="stat"><b>0</b><span>dependencies</span></div>
+  </div>
+
+  
+    <section class="style">
+      <div class="head">
+        <div class="idx">C00</div>
+        <div class="name">
+          <h2>Mono Brutalist</h2>
+          <p class="one">Two inks, one axis, type as architecture. Nothing decorative survives.</p>
+        </div>
+        <div class="meta">
+          <span class="m"><b>51.9%</b> void · <b>5</b> colours · <b>15.6</b> contrast</span>
+          <span class="m">n = 56 posters in corpus</span>
+          <a class="spec" href="styles/mono-brutalist.json">token spec →</a>
+        </div>
+      </div>
+      <div class="tiles"><a class="tile" href="examples/mono-brutalist/01.html"><img src="previews/mono-brutalist_01.png" alt="Mono Brutalist example 1" loading="lazy"><span class="tn">01</span></a><a class="tile" href="examples/mono-brutalist/02.html"><img src="previews/mono-brutalist_02.png" alt="Mono Brutalist example 2" loading="lazy"><span class="tn">02</span></a><a class="tile" href="examples/mono-brutalist/03.html"><img src="previews/mono-brutalist_03.png" alt="Mono Brutalist example 3" loading="lazy"><span class="tn">03</span></a></div>
+    </section>
+    <section class="style">
+      <div class="head">
+        <div class="idx">C01</div>
+        <div class="name">
+          <h2>Risograph / Overprint</h2>
+          <p class="one">Three flat inks multiplied on cheap stock. Density over air, colour over contrast.</p>
+        </div>
+        <div class="meta">
+          <span class="m"><b>34.8%</b> void · <b>6</b> colours · <b>2.6</b> contrast</span>
+          <span class="m">n = 63 posters in corpus</span>
+          <a class="spec" href="styles/risograph-overprint.json">token spec →</a>
+        </div>
+      </div>
+      <div class="tiles"><a class="tile" href="examples/risograph-overprint/01.html"><img src="previews/risograph-overprint_01.png" alt="Risograph / Overprint example 1" loading="lazy"><span class="tn">01</span></a><a class="tile" href="examples/risograph-overprint/02.html"><img src="previews/risograph-overprint_02.png" alt="Risograph / Overprint example 2" loading="lazy"><span class="tn">02</span></a><a class="tile" href="examples/risograph-overprint/03.html"><img src="previews/risograph-overprint_03.png" alt="Risograph / Overprint example 3" loading="lazy"><span class="tn">03</span></a></div>
+    </section>
+    <section class="style">
+      <div class="head">
+        <div class="idx">C03</div>
+        <div class="name">
+          <h2>Swiss / International Grid</h2>
+          <p class="one">One grid, one accent, one hierarchy. Information as the ornament.</p>
+        </div>
+        <div class="meta">
+          <span class="m"><b>48.4%</b> void · <b>5</b> colours · <b>14.4</b> contrast</span>
+          <span class="m">n = 63 posters in corpus</span>
+          <a class="spec" href="styles/swiss-grid.json">token spec →</a>
+        </div>
+      </div>
+      <div class="tiles"><a class="tile" href="examples/swiss-grid/01.html"><img src="previews/swiss-grid_01.png" alt="Swiss / International Grid example 1" loading="lazy"><span class="tn">01</span></a><a class="tile" href="examples/swiss-grid/02.html"><img src="previews/swiss-grid_02.png" alt="Swiss / International Grid example 2" loading="lazy"><span class="tn">02</span></a><a class="tile" href="examples/swiss-grid/03.html"><img src="previews/swiss-grid_03.png" alt="Swiss / International Grid example 3" loading="lazy"><span class="tn">03</span></a></div>
+    </section>
+    <section class="style">
+      <div class="head">
+        <div class="idx">C04</div>
+        <div class="name">
+          <h2>Vibrant Graphic / Pattern</h2>
+          <p class="one">Loud flat colour, one oversized graphic, type doing the shouting.</p>
+        </div>
+        <div class="meta">
+          <span class="m"><b>45.9%</b> void · <b>5</b> colours · <b>5.2</b> contrast</span>
+          <span class="m">n = 130 posters in corpus</span>
+          <a class="spec" href="styles/vibrant-graphic.json">token spec →</a>
+        </div>
+      </div>
+      <div class="tiles"><a class="tile" href="examples/vibrant-graphic/01.html"><img src="previews/vibrant-graphic_01.png" alt="Vibrant Graphic / Pattern example 1" loading="lazy"><span class="tn">01</span></a><a class="tile" href="examples/vibrant-graphic/02.html"><img src="previews/vibrant-graphic_02.png" alt="Vibrant Graphic / Pattern example 2" loading="lazy"><span class="tn">02</span></a><a class="tile" href="examples/vibrant-graphic/03.html"><img src="previews/vibrant-graphic_03.png" alt="Vibrant Graphic / Pattern example 3" loading="lazy"><span class="tn">03</span></a></div>
+    </section>
+    <section class="style">
+      <div class="head">
+        <div class="idx">C05</div>
+        <div class="name">
+          <h2>Halftone Type Lab</h2>
+          <p class="one">Monochrome type pushed through a screen until it becomes texture.</p>
+        </div>
+        <div class="meta">
+          <span class="m"><b>52.8%</b> void · <b>5</b> colours · <b>7.4</b> contrast</span>
+          <span class="m">n = 87 posters in corpus</span>
+          <a class="spec" href="styles/halftone-type-lab.json">token spec →</a>
+        </div>
+      </div>
+      <div class="tiles"><a class="tile" href="examples/halftone-type-lab/01.html"><img src="previews/halftone-type-lab_01.png" alt="Halftone Type Lab example 1" loading="lazy"><span class="tn">01</span></a><a class="tile" href="examples/halftone-type-lab/02.html"><img src="previews/halftone-type-lab_02.png" alt="Halftone Type Lab example 2" loading="lazy"><span class="tn">02</span></a><a class="tile" href="examples/halftone-type-lab/03.html"><img src="previews/halftone-type-lab_03.png" alt="Halftone Type Lab example 3" loading="lazy"><span class="tn">03</span></a></div>
+    </section>
+    <section class="style">
+      <div class="head">
+        <div class="idx">C06</div>
+        <div class="name">
+          <h2>Chromatic Experimental</h2>
+          <p class="one">Centred, symmetrical, and lit from inside. Colour as material.</p>
+        </div>
+        <div class="meta">
+          <span class="m"><b>49.2%</b> void · <b>5</b> colours · <b>6.7</b> contrast</span>
+          <span class="m">n = 94 posters in corpus</span>
+          <a class="spec" href="styles/chromatic-experimental.json">token spec →</a>
+        </div>
+      </div>
+      <div class="tiles"><a class="tile" href="examples/chromatic-experimental/01.html"><img src="previews/chromatic-experimental_01.png" alt="Chromatic Experimental example 1" loading="lazy"><span class="tn">01</span></a><a class="tile" href="examples/chromatic-experimental/02.html"><img src="previews/chromatic-experimental_02.png" alt="Chromatic Experimental example 2" loading="lazy"><span class="tn">02</span></a><a class="tile" href="examples/chromatic-experimental/03.html"><img src="previews/chromatic-experimental_03.png" alt="Chromatic Experimental example 3" loading="lazy"><span class="tn">03</span></a></div>
+    </section>
+    <section class="style">
+      <div class="head">
+        <div class="idx">C07</div>
+        <div class="name">
+          <h2>Grunge Collage</h2>
+          <p class="one">Damaged surfaces, torn edges, ink that has been photocopied too often.</p>
+        </div>
+        <div class="meta">
+          <span class="m"><b>47.1%</b> void · <b>6</b> colours · <b>5.0</b> contrast</span>
+          <span class="m">n = 92 posters in corpus</span>
+          <a class="spec" href="styles/grunge-collage.json">token spec →</a>
+        </div>
+      </div>
+      <div class="tiles"><a class="tile" href="examples/grunge-collage/01.html"><img src="previews/grunge-collage_01.png" alt="Grunge Collage example 1" loading="lazy"><span class="tn">01</span></a><a class="tile" href="examples/grunge-collage/02.html"><img src="previews/grunge-collage_02.png" alt="Grunge Collage example 2" loading="lazy"><span class="tn">02</span></a><a class="tile" href="examples/grunge-collage/03.html"><img src="previews/grunge-collage_03.png" alt="Grunge Collage example 3" loading="lazy"><span class="tn">03</span></a></div>
+    </section>
+    <section class="style">
+      <div class="head">
+        <div class="idx">C08</div>
+        <div class="name">
+          <h2>Neo-Swiss Geometric</h2>
+          <p class="one">Flat geometry on warm stock. The airiest style in the corpus.</p>
+        </div>
+        <div class="meta">
+          <span class="m"><b>54.1%</b> void · <b>5</b> colours · <b>3.7</b> contrast</span>
+          <span class="m">n = 121 posters in corpus</span>
+          <a class="spec" href="styles/neo-swiss-geometric.json">token spec →</a>
+        </div>
+      </div>
+      <div class="tiles"><a class="tile" href="examples/neo-swiss-geometric/01.html"><img src="previews/neo-swiss-geometric_01.png" alt="Neo-Swiss Geometric example 1" loading="lazy"><span class="tn">01</span></a><a class="tile" href="examples/neo-swiss-geometric/02.html"><img src="previews/neo-swiss-geometric_02.png" alt="Neo-Swiss Geometric example 2" loading="lazy"><span class="tn">02</span></a><a class="tile" href="examples/neo-swiss-geometric/03.html"><img src="previews/neo-swiss-geometric_03.png" alt="Neo-Swiss Geometric example 3" loading="lazy"><span class="tn">03</span></a></div>
+    </section>
+    <section class="style">
+      <div class="head">
+        <div class="idx">C09</div>
+        <div class="name">
+          <h2>System Microtype</h2>
+          <p class="one">Everything is small, except one thing that is enormous.</p>
+        </div>
+        <div class="meta">
+          <span class="m"><b>49.5%</b> void · <b>5</b> colours · <b>10.5</b> contrast</span>
+          <span class="m">n = 74 posters in corpus</span>
+          <a class="spec" href="styles/system-microtype.json">token spec →</a>
+        </div>
+      </div>
+      <div class="tiles"><a class="tile" href="examples/system-microtype/01.html"><img src="previews/system-microtype_01.png" alt="System Microtype example 1" loading="lazy"><span class="tn">01</span></a><a class="tile" href="examples/system-microtype/02.html"><img src="previews/system-microtype_02.png" alt="System Microtype example 2" loading="lazy"><span class="tn">02</span></a><a class="tile" href="examples/system-microtype/03.html"><img src="previews/system-microtype_03.png" alt="System Microtype example 3" loading="lazy"><span class="tn">03</span></a></div>
+    </section>
+    <section class="style">
+      <div class="head">
+        <div class="idx">C11</div>
+        <div class="name">
+          <h2>Flat Illustration</h2>
+          <p class="one">A drawn subject, held by a warm ground and a small block of type.</p>
+        </div>
+        <div class="meta">
+          <span class="m"><b>51.3%</b> void · <b>5</b> colours · <b>4.0</b> contrast</span>
+          <span class="m">n = 75 posters in corpus</span>
+          <a class="spec" href="styles/flat-illustration.json">token spec →</a>
+        </div>
+      </div>
+      <div class="tiles"><a class="tile" href="examples/flat-illustration/01.html"><img src="previews/flat-illustration_01.png" alt="Flat Illustration example 1" loading="lazy"><span class="tn">01</span></a><a class="tile" href="examples/flat-illustration/02.html"><img src="previews/flat-illustration_02.png" alt="Flat Illustration example 2" loading="lazy"><span class="tn">02</span></a><a class="tile" href="examples/flat-illustration/03.html"><img src="previews/flat-illustration_03.png" alt="Flat Illustration example 3" loading="lazy"><span class="tn">03</span></a></div>
+    </section>
+
+  <footer>
+    <span>Method, clustering evidence and raw statistics in <a href="analysis/">analysis/</a></span>
+    <span><a href="SKILL.md">SKILL.md</a> · <a href="references/techniques.md">techniques</a> ·
+      <a href="references/recipes.md">recipes</a></span>
+  </footer>
+</div>
+</body></html>
