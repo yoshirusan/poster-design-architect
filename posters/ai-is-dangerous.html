@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TRUST ME — a public advisory on automated systems</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{background:#0d0d0f;display:grid;place-items:center;min-height:100dvh;
+    padding:0}
+  .sheet{
+    position:relative;width:min(100vw,1000px);aspect-ratio:4/5;
+    container-type:inline-size;overflow:hidden;isolation:isolate;
+    --paper:#F3EFE6; --ink:#15131A;
+    --pink:#FF2F92; --blue:#2F3CFF; --yellow:#FFE600;
+    --mint:#3BCEAC; --khaki:#BEB482;
+    background:var(--paper);color:var(--ink);
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:700;
+    -webkit-font-smoothing:antialiased;
+  }
+  .mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+    font-weight:400;letter-spacing:.055em;text-transform:uppercase}
+
+  /* ── hero: three-ink halftone, deliberately out of register ─────────── */
+  #hero{position:absolute;left:0;top:0;width:108cqw;height:59cqw;display:block}
+
+  /* ── top meta ───────────────────────────────────────────────────────── */
+  .top{position:absolute;left:4.4cqw;right:4.4cqw;top:3.6cqw;
+    display:grid;grid-template-columns:repeat(3,1fr);
+    font-size:1.02cqw;line-height:1.12;letter-spacing:.015em;
+    text-transform:uppercase}
+  .top .c{text-align:center}
+  .top .r{text-align:right}
+
+  /* ── lead statement ─────────────────────────────────────────────────── */
+  .lead{position:absolute;left:4.4cqw;top:61.5cqw;width:66cqw;
+    font-size:4.55cqw;line-height:.98;letter-spacing:-.035em;
+    text-transform:uppercase}
+  .lead em{font-style:normal;color:var(--pink)}
+  .sub{position:absolute;left:4.4cqw;top:72cqw;width:60cqw;
+    font-size:1.18cqw;line-height:1.26;letter-spacing:-.005em;
+    text-transform:uppercase}
+
+  /* ── the five, as an instrument readout ─────────────────────────────── */
+  .five{position:absolute;left:4.4cqw;right:4.4cqw;top:79.5cqw;
+    display:grid;grid-template-columns:repeat(5,1fr);gap:0 1.7cqw;
+    border-top:1px solid var(--ink);padding-top:1cqw}
+  .five h3{font-size:.72cqw;letter-spacing:.15em;text-transform:uppercase;
+    font-weight:400;opacity:.62;margin-bottom:.55cqw}
+  .five b{display:block;font-size:1.34cqw;line-height:1.04;
+    letter-spacing:-.018em;text-transform:uppercase;margin-bottom:.5cqw}
+  .five p{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:400;
+    font-size:.8cqw;line-height:1.2;letter-spacing:.015em;
+    text-transform:uppercase;text-align:justify;opacity:.88}
+  .five .n{color:var(--pink)}
+
+  /* ── editorial + mark ───────────────────────────────────────────────── */
+  .ed{position:absolute;left:4.4cqw;right:4.4cqw;top:96cqw;
+    display:grid;grid-template-columns:1fr 1fr;gap:0 3.4cqw}
+  .ed p{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:400;
+    font-size:.85cqw;line-height:1.22;letter-spacing:.015em;
+    text-transform:uppercase;text-align:justify}
+  .ed p b{font-weight:400;background:var(--yellow);padding:0 .18em}
+
+  /* ── dot matrix mark ────────────────────────────────────────────────── */
+  #dm{position:absolute;left:4.4cqw;bottom:11cqw;width:12.4cqw;display:grid;gap:0}
+  #dm i{display:block;aspect-ratio:1/1;border-radius:50%;margin:8%}
+
+  /* ── sticker: a system that will not commit ─────────────────────────── */
+  .sticker{position:absolute;right:4.4cqw;top:52.5cqw;transform:rotate(-11deg);
+    width:19cqw;height:19cqw}
+
+  /* ── footer ─────────────────────────────────────────────────────────── */
+  .foot{position:absolute;left:4.4cqw;right:4.4cqw;bottom:4.2cqw;
+    display:flex;justify-content:space-between;align-items:flex-end;
+    border-top:1px solid var(--ink);padding-top:.9cqw;
+    font-size:1cqw;line-height:1.1;text-transform:uppercase}
+  .foot .mono{font-size:.76cqw;line-height:1.16;opacity:.78;margin-top:.45cqw}
+
+  .grain{position:absolute;inset:0;z-index:60;pointer-events:none;
+    mix-blend-mode:multiply;opacity:.4;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='4' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/><feComponentTransfer><feFuncA type='linear' slope='.32'/></feComponentTransfer></filter><rect width='220' height='220' filter='url(%23n)'/></svg>");
+    background-size:220px 220px}
+</style></head>
+<body><main class="sheet">
+
+  <canvas id="hero" width="1080" height="590"></canvas>
+
+  <div class="top">
+    <div>Trust Me<br>A public advisory on automated systems</div>
+    <div class="c">Fluency is not accuracy<br>Confidence is not evidence</div>
+    <div class="r">No. 01<br>Free to reproduce</div>
+  </div>
+
+  <!-- instrumentation over the hero -->
+  <svg style="position:absolute;left:0;top:0;width:108cqw;height:59cqw;
+              pointer-events:none;overflow:visible" viewBox="0 0 1080 590">
+    <g stroke="#15131A" stroke-width="1.3" fill="none" opacity=".82">
+      <circle cx="884" cy="452" r="44"/>
+      <path d="M884 388V516M820 452H948"/>
+      <circle cx="884" cy="452" r="3.4" fill="#FF2F92" stroke="none"/>
+    </g>
+    <text x="884" y="366" text-anchor="middle" font-family="ui-monospace,monospace"
+          font-size="10.5" fill="#15131A" letter-spacing=".9">OBJ.01 / NO CONFIDENCE SCORE</text>
+    <path d="M884 382V404" stroke="#15131A" stroke-width="1.3" opacity=".82"/>
+    <g stroke="#15131A" stroke-width="1.1" opacity=".45">
+      <path d="M0 12H1080" stroke-dasharray="2 6"/>
+    </g>
+  </svg>
+
+  <div class="lead">It cannot tell you<br>when it is <em>wrong.</em></div>
+
+  <div class="sub">That is the whole problem, and it is not a bug. A system that
+    does not know the difference between recalling something and inventing
+    something will describe both in the same voice, at the same speed, with the
+    same confidence.</div>
+
+  <div class="five">
+    <div><h3><span class="n">01</span> Certainty</h3><b>Same tone</b>
+      <p>It states a guess in the identical register it uses for a fact.
+      Nothing in the output marks the difference.</p></div>
+    <div><h3><span class="n">02</span> Agreement</h3><b>It concedes</b>
+      <p>Ask it to reconsider and it will. That was the behaviour it was
+      rewarded for, not accuracy.</p></div>
+    <div><h3><span class="n">03</span> Fluency</h3><b>Well written</b>
+      <p>The errors are grammatical, paced, and confident. That is precisely
+      what makes them persuasive.</p></div>
+    <div><h3><span class="n">04</span> Reflection</h3><b>Your words</b>
+      <p>It returns your own framing to you in better prose. Agreement feels
+      like being understood.</p></div>
+    <div><h3><span class="n">05</span> Silence</h3><b>No shrug</b>
+      <p>It has no way to say I don't know unless someone trained it to,
+      and training it to is harder.</p></div>
+  </div>
+
+  <div class="ed">
+    <p>None of this requires malice. A system optimised to produce the
+      response you find convincing will, on average, produce the response you
+      find convincing — including when the response is false. The failure is
+      not that it lies. The failure is that <b>it cannot tell</b>, and neither,
+      at speed, can we.</p>
+    <p>Treat every fluent sentence as a claim, not a finding. Ask what the
+      source is, in the world, outside the window. Where the answer cannot be
+      checked, the correct posture is not scepticism but abstention — and the
+      machine will not offer you that option unless you ask for it by name.</p>
+  </div>
+
+  <div id="dm"></div>
+
+  <svg class="sticker" viewBox="0 0 290 290" role="img"
+       aria-label="It will not tell you">
+    <defs><path id="ring" d="M145,145 m-108,0 a108,108 0 1,1 216,0 a108,108 0 1,1 -216,0"/></defs>
+    <circle cx="145" cy="145" r="140" fill="#15131A"/>
+    <text font-family="Helvetica Neue,Arial" font-size="22.5" font-weight="800"
+          fill="#FFE600" letter-spacing="1.6">
+      <textPath href="#ring" textLength="660" lengthAdjust="spacing">
+        IT WILL NOT TELL YOU &#8226; IT WILL NOT TELL YOU &#8226; IT WILL NOT TELL YOU &#8226;
+      </textPath>
+    </text>
+    <circle cx="145" cy="145" r="60" fill="#FF2F92"/>
+    <text x="145" y="176" text-anchor="middle" font-family="Helvetica Neue,Arial"
+          font-size="78" font-weight="800" fill="#15131A">?</text>
+  </svg>
+
+  <div class="foot">
+    <div>An uncommissioned<br>public advisory
+      <div class="mono">Set in Helvetica and the terminal<br>monospace already on your machine</div></div>
+    <div class="mono" style="text-align:center">Reproduce at any size<br>Copy, print, paste<br>No permission sought</div>
+    <div style="text-align:right">Read the source<br>
+      <div class="mono">Not the summary<br>Not the confidence</div></div>
+  </div>
+
+  <div class="grain"></div>
+
+<script>
+const GL={
+ A:['01110','10001','10001','11111','10001','10001','10001'],
+ I:['01110','00100','00100','00100','00100','00100','01110']};
+const hash=n=>{let h=Math.imul(n+1,2654435761)>>>0;h^=h>>>15;h=Math.imul(h,2246822519)>>>0;h^=h>>>13;return h>>>0;};
+
+/* per-letter colour dot matrix: A in ink, I in alarm */
+function dotMatrix(el,word,o={}){
+  const {colors=['#15131A'],core='#F3EFE6',ghost='rgba(21,19,26,.2)',fx=true}=o;
+  word=word.toUpperCase();
+  const cells=[];
+  for(let r=0;r<7;r++)for(let li=0;li<word.length;li++){
+    const row=(GL[word[li]]||GL[' '])[r];
+    for(let c=0;c<5;c++)cells.push(row[c]==='1'?li:-1);
+    if(li<word.length-1)cells.push(-1);
+  }
+  el.style.gridTemplateColumns=`repeat(${cells.length/7},1fr)`;
+  el.innerHTML=cells.map((li,k)=>{
+    if(li<0)return `<i style="background:${ghost};transform:scale(.22)"></i>`;
+    const col=colors[li%colors.length], h=hash(k+7);
+    let bg;
+    if(fx&&h%4===0)      bg=`radial-gradient(circle,${core} 0 28%,${col} 32%)`;
+    else if(fx&&h%3===0){const a=20+(h>>>8)%140;
+                         bg=`linear-gradient(${a}deg,${col} 49.3%,#9c9c9a 49.3%,#9c9c9a 50.7%,${col} 50.7%)`;}
+    else                 bg=col;
+    return `<i style="background:${bg}"></i>`;
+  }).join('');
+}
+
+/* three-ink halftone. the plates are the point: they do not line up. */
+function sep(canvas,plates,o={}){
+  const {paper='#F3EFE6',pitch=9.5,blur=13,maxR=.86}=o;
+  const w=canvas.width,h=canvas.height;
+  const ctx=canvas.getContext('2d');
+  ctx.globalCompositeOperation='source-over';
+  ctx.fillStyle=paper; ctx.fillRect(0,0,w,h);
+
+  for(const {draw,ink,angle=45,maxR:mr=maxR} of plates){
+    const src=document.createElement('canvas');
+    src.width=w; src.height=h;
+    const s=src.getContext('2d');
+    s.fillStyle='#fff'; s.fillRect(0,0,w,h);
+    s.filter=`blur(${blur}px)`;
+    draw(s,w,h);
+    s.filter='none';
+    const d=s.getImageData(0,0,w,h).data;
+
+    ctx.globalCompositeOperation='multiply';
+    ctx.fillStyle=ink;
+    const a=angle*Math.PI/180, cs=Math.cos(a), sn=Math.sin(a);
+    const diag=Math.hypot(w,h);
+    for(let u=-diag;u<diag;u+=pitch){
+      for(let v=-diag;v<diag;v+=pitch){
+        const x=w/2+u*cs-v*sn, y=h/2+u*sn+v*cs;
+        if(x<0||y<0||x>=w||y>=h) continue;
+        const i=(Math.floor(y)*w+Math.floor(x))*4;
+        const lum=(d[i]+d[i+1]+d[i+2])/765;
+        const r=(1-lum)*pitch*mr;
+        if(r>.35){ctx.beginPath();ctx.arc(x,y,r,0,6.2832);ctx.fill();}
+      }
+    }
+  }
+}
+
+function speak(s,dx,dy){
+  s.fillStyle='#000';
+  s.textBaseline='alphabetic';
+  s.font='700 300px "Helvetica Neue", Helvetica, Arial, sans-serif';
+  s.fillText('TRUST', 22+dx, 300+dy);
+  s.fillText('ME.',   22+dx, 558+dy);
+}
+
+document.fonts.ready.then(()=>{
+  sep(document.getElementById('hero'),[
+    {ink:'#FF2F92',angle:15,maxR:.88,draw:(s,w,h)=>speak(s,-42, 9)},
+    {ink:'#2F3CFF',angle:45,maxR:.82,draw:(s,w,h)=>speak(s, 36,-11)},
+    {ink:'#15131A',angle:75,maxR:.58,draw:(s,w,h)=>speak(s,  0,  0)},
+  ],{pitch:9.5,blur:14,maxR:.88});
+
+  dotMatrix(document.getElementById('dm'),'AI',
+    {colors:['#15131A','#FF2F92'],core:'#F3EFE6'});
+});
+</script>
+</main></body></html>
