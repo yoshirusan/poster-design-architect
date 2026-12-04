@@ -97,6 +97,121 @@ document.fonts.ready.then(() => {
 Draw anything as the source: text, circles, bars (`s.fillRect`), a radial
 gradient. Bars give the "vertical halftone strip" look. Always **black on white**.
 
+
+## 1b · Multi-ink halftone separation (riso / CMYK)
+
+Run the halftone **once per ink**, each at its own screen angle, composited with
+`multiply` onto the same canvas. That is a real print separation: where two
+plates overlap you get a third colour for free, and the moiré between angles is
+the riso grain.
+
+```js
+function sep(canvas, plates, o = {}) {
+  const { paper = '#f3efe6', pitch = 11, blur = 18, maxR = .82 } = o;
+  const w = canvas.width, h = canvas.height;
+  const ctx = canvas.getContext('2d');
+  ctx.globalCompositeOperation = 'source-over';
+  ctx.fillStyle = paper; ctx.fillRect(0, 0, w, h);
+  ctx.globalCompositeOperation = 'multiply';   // every plate multiplies
+
+  for (const { draw, ink, angle = 45 } of plates) {
+    const src = document.createElement('canvas');
+    src.width = w; src.height = h;
+    const s = src.getContext('2d');
+    s.fillStyle = '#fff'; s.fillRect(0, 0, w, h);
+    s.filter = `blur(${blur}px)`;
+    draw(s, w, h);                              // MUST be black on white
+    s.filter = 'none';
+    const d = s.getImageData(0, 0, w, h).data;
+
+    ctx.fillStyle = ink;
+    const a = angle * Math.PI / 180, cs = Math.cos(a), sn = Math.sin(a);
+    const diag = Math.hypot(w, h);
+    for (let u = -diag; u < diag; u += pitch) {
+      for (let v = -diag; v < diag; v += pitch) {
+        const x = w / 2 + u * cs - v * sn;
+        const y = h / 2 + u * sn + v * cs;
+        if (x < 0 || y < 0 || x >= w || y >= h) continue;
+        const i = (Math.floor(y) * w + Math.floor(x)) * 4;
+        const lum = (d[i] + d[i + 1] + d[i + 2]) / 765;
+        const r = (1 - lum) * pitch * maxR;
+        if (r > .4) { ctx.beginPath(); ctx.arc(x, y, r, 0, 6.2832); ctx.fill(); }
+      }
+    }
+  }
+}
+```
+
+```js
+sep(document.getElementById('hero'), [
+  { ink: '#ff2f92', angle: 15, draw: (s, w, h) => { s.fillStyle = '#000';
+      s.font = '900 420px Inter Tight, Arial'; s.fillText('LOOP', 40, 430); } },
+  { ink: '#2f3cff', angle: 45, draw: (s, w, h) => { s.fillStyle = '#000';
+      s.font = '900 420px Inter Tight, Arial'; s.fillText('LOOP', 58, 442); } },
+  { ink: '#15131a', angle: 75, draw: (s, w, h) => {
+      const g = s.createRadialGradient(w/2, h/2, 40, w/2, h/2, h);
+      g.addColorStop(0, '#000'); g.addColorStop(1, '#fff');
+      s.fillStyle = g; s.fillRect(0, 0, w, h); } },
+]);
+```
+
+**Angle discipline.** 15 / 45 / 75 is the classic three-plate set — far enough
+apart that the moiré reads as texture, close enough that it does not alias. Never
+give two plates the same angle; they will just sum into a flat tint.
+
+**Plate design.** Do not feed the same source to every ink — that produces a
+muddy single-colour image. Give each plate a *different* job: type, an offset
+copy of the type, a radial wash, a shape. That is how a real separation works.
+
+## 1c · Circular sticker / ring text
+
+`textPath` plus `textLength` gives exact-fit ring text. Rotate the whole sticker
+and it stops looking like a diagram.
+
+```html
+<svg style="position:absolute;left:68.7cqw;top:26.7cqw;transform:rotate(-14deg)"
+     width="26.9cqw" height="26.9cqw" viewBox="0 0 290 290">
+  <defs><path id="ring" d="M145,145 m-108,0 a108,108 0 1,1 216,0 a108,108 0 1,1 -216,0"/></defs>
+  <circle cx="145" cy="145" r="140" fill="#15131a"/>
+  <text font-family="Helvetica Neue,Arial" font-size="23" font-weight="800"
+        fill="#ffe600" letter-spacing="2">
+    <textPath href="#ring" textLength="670" lengthAdjust="spacing">
+      NOBODY ASKED • IT DID IT ANYWAY • NOBODY ASKED • IT DID IT ANYWAY •
+    </textPath>
+  </text>
+  <circle cx="145" cy="145" r="62" fill="#ff2f92"/>
+  <text x="145" y="164" text-anchor="middle" font-size="62" font-weight="800"
+        fill="#15131a" letter-spacing="-3">02</text>
+</svg>
+```
+
+`textLength` must be ≈ `2 × π × radius` (here `2π × 108 ≈ 679`, set 670 so the
+repeat closes). If the text overlaps at the seam, reduce `textLength`; if it
+leaves a gap, increase it. `lengthAdjust="spacing"` only moves the spaces, so the
+letterforms stay undistorted.
+
+## 1d · Annotation overlay (instrument layer)
+
+A reticle and a mono callout make the poster read like a readout rather than a
+layout. Cheap, and it converts decoration into *measurement* — which makes the
+rest of the sheet feel deliberate.
+
+```html
+<svg style="position:absolute;inset:0;pointer-events:none"
+     viewBox="0 0 1080 1350" width="100%" height="100%">
+  <g stroke="#15131a" stroke-width="1.2" fill="none">
+    <circle cx="212" cy="262" r="34"/>
+    <path d="M212 212V312M162 262H262"/>
+  </g>
+  <text x="256" y="236" font-family="ui-monospace,monospace" font-size="10"
+        fill="#15131a">OBJ.01 / TARGET LOCKED</text>
+</svg>
+```
+
+Rules: hairlines only (1–1.4), one reticle per poster, mono caption at 10 px,
+never more than two callouts. A diagram full of reticles is a surveillance
+manual, not a poster.
+
 ## 2 · CSS halftone (no JS) — for scales and small fields
 
 Only valid when you *want* a uniform grid — a density scale, a tint block.

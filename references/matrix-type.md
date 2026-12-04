@@ -116,6 +116,82 @@ gives a near-solid bitmap. `border-radius:50%` = dots; `0` = pixels; `2px` =
 rounded pixels. Changing only these three values moves you between the riso,
 halftone and neo-Swiss clusters.
 
+
+## 2b · The data model that unlocks everything
+
+Store the **letter index**, not a boolean. This is the single most useful upgrade
+to the generator — it is what makes per-letter effects possible.
+
+```js
+const cells = [];
+for (let r = 0; r < 7; r++) {
+  for (let li = 0; li < word.length; li++) {
+    const row = (GL[word[li]] || GL[' '])[r];
+    for (let c = 0; c < 5; c++) cells.push(row[c] === '1' ? li : -1);
+    if (li < word.length - 1) cells.push(-1);   // 1-column gap, gap = -1
+  }
+}
+```
+
+`cells[k]` is now `-1` for off/gap, or the index of the letter that owns it. From
+that one integer you get:
+
+| effect | code |
+| --- | --- |
+| per-letter colour | `cols[li % cols.length]` |
+| alternating weight | `li % 2 ? solid : outline` |
+| per-letter rotation | `transform:rotate(${li * 6}deg)` |
+| rising baseline | `margin-top:${li * 0.6}%` |
+| letter-as-plate | `mix-blend-mode:multiply` per letter |
+
+### Per-letter colour matrix (riso wordmark)
+
+```js
+function dotMatrix(el, word, o = {}) {
+  const {
+    colors = ['#15131a'],   // one colour per letter, cycling
+    core   = '#f3efe6',     // donut core = paper
+    ghost  = 'rgba(17,17,19,.16)',
+    fx     = true,          // material variation on/off
+  } = o;
+  word = word.toUpperCase();
+  const cells = [];
+  for (let r = 0; r < 7; r++) for (let li = 0; li < word.length; li++) {
+    const row = (GL[word[li]] || GL[' '])[r];
+    for (let c = 0; c < 5; c++) cells.push(row[c] === '1' ? li : -1);
+    if (li < word.length - 1) cells.push(-1);
+  }
+  el.style.gridTemplateColumns = `repeat(${cells.length / 7},1fr)`;
+  el.innerHTML = cells.map((li, k) => {
+    if (li < 0) return `<i style="background:${ghost};transform:scale(.2)"></i>`;
+    const col = colors[li % colors.length];
+    const h = hash(k + 7);
+    let bg;
+    if (fx && h % 7 === 0)      bg = `radial-gradient(circle,${core} 0 30%,${col} 33%)`;
+    else if (fx && h % 5 === 0) { const a = 15 + (h >>> 8) % 150;
+      bg = `linear-gradient(${a}deg,${col} 49.4%,#9a9a98 49.4%,#9a9a98 50.6%,${col} 50.6%)`; }
+    else                        bg = col;
+    return `<i style="background:${bg}"></i>`;
+  }).join('');
+}
+```
+
+```css
+.mx { display:grid; gap:0; }
+.mx i{ display:block; aspect-ratio:1/1; border-radius:50%; margin:8%; }
+```
+
+Two facts to keep straight:
+
+- **`grid-template-columns` must be `letters × 6 − 1`.** Set it from
+  `cells.length / 7`, never by hand.
+- **Off cells and gaps are both `-1`,** but they must be *drawn* (ghosted), not
+  omitted. Without the ghost layer the word reads as confetti, not a raster.
+
+Per-letter colour is what turns the matrix from a *technique* into a *style*: one
+ink is `mono-brutalist`, cycling 3–5 inks is `risograph-overprint`,
+accent-only-one-letter is `system-microtype`.
+
 ## 3 · Off-cells matter as much as on-cells
 
 Draw *every* cell; ghost the off ones. Without off-cells the word reads as loose

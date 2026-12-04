@@ -5,101 +5,242 @@
   *{margin:0;padding:0;box-sizing:border-box}
   html,body{background:#101010;display:grid;place-items:center;min-height:100dvh}
   .sheet{
-    position:relative;width:min(96vw,1080px);aspect-ratio:4/5;
+    position:relative;width:min(94vw,1000px);aspect-ratio:4/5;
     container-type:inline-size;overflow:hidden;isolation:isolate;
-    --ground:#E6E4DF; --ink:#151515;
-    --red:#DB533E; --slate:#4B637C; --khaki:#BEB482;
-    background:var(--ground);color:var(--ink);
+    --paper:#F3EFE6; --ink:#15131A;
+    --pink:#FF2F92; --blue:#2F3CFF; --yellow:#FFE600; --mint:#3BCEAC; --khaki:#BEB482;
+    background:var(--paper);color:var(--ink);
     font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:700;
     -webkit-font-smoothing:antialiased;
   }
-  .plate{position:absolute;mix-blend-mode:multiply}
-  .p1{left:0;top:0;width:100%;height:38cqw;background:var(--khaki);
-      clip-path:polygon(0 0,100% 0,100% 62%,0 100%)}
-  .p2{left:52cqw;top:46cqw;width:48cqw;height:54cqw;background:var(--slate);
-      clip-path:polygon(22% 0,100% 0,100% 100%,0 100%)}
-  .p3{left:-8cqw;top:66cqw;width:34cqw;height:34cqw;background:var(--red);
-      clip-path:circle(50% at 50% 50%)}
+  .micro{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-weight:400;
+    font-size:.8cqw;line-height:1.08;letter-spacing:.055em;text-transform:uppercase}
 
-  .mast{position:absolute;top:4cqw;left:4cqw;right:4cqw;z-index:5}
-  .mast h1{font-size:9cqw;line-height:.9;letter-spacing:-.03em;text-transform:uppercase;
-    margin-left:-.24cqw}
-  .mast .sub{display:flex;justify-content:space-between;margin-top:1.4cqw;
-    font-size:1.15cqw;letter-spacing:.075em;text-transform:uppercase;font-weight:400}
+  /* hero: three-ink halftone separation, drawn 1:1 with the sheet */
+  #hero{position:absolute;left:0;top:0;width:108cqw;height:60cqw;display:block}
 
-  .grid{position:absolute;top:30cqw;left:4cqw;right:4cqw;z-index:5;
-    display:grid;grid-template-columns:repeat(4,1fr);gap:0 2.4cqw;align-items:start}
-  .col h2{font-size:1.05cqw;letter-spacing:.14em;text-transform:uppercase;
-    padding-bottom:.8cqw;border-bottom:1px solid var(--ink);margin-bottom:1.1cqw;
-    font-weight:400}
-  .col p{font-size:1.5cqw;line-height:1.34;letter-spacing:-.005em;text-transform:uppercase}
-  .col p.sm{font-size:1.15cqw;line-height:1.42;font-weight:400;letter-spacing:.02em}
-  .col .sp{height:1.1cqw}
+  .top{position:absolute;left:4.4cqw;top:3.8cqw;right:4.4cqw;display:grid;
+    grid-template-columns:repeat(3,1fr);font-size:1.05cqw;line-height:1.1;
+    letter-spacing:.02em;text-transform:uppercase}
 
-  .foot{position:absolute;left:4cqw;right:4cqw;bottom:4cqw;z-index:5;
+  /* per-letter colour dot matrix, secondary mark */
+  #dm{position:absolute;left:4.4cqw;top:62.5cqw;width:29cqw;display:grid;gap:0}
+  #dm i{display:block;aspect-ratio:1/1;border-radius:50%;margin:8%}
+
+  .acts{position:absolute;left:37cqw;right:27cqw;top:62cqw;
+    display:grid;grid-template-columns:repeat(3,1fr);gap:0 1.6cqw}
+  .acts h2{font-size:.72cqw;letter-spacing:.14em;text-transform:uppercase;
+    font-weight:400;padding-bottom:.6cqw;border-bottom:1px solid var(--ink);
+    margin-bottom:.8cqw}
+  .acts p{font-size:1.25cqw;line-height:1.24;text-transform:uppercase;
+    letter-spacing:-.008em}
+  .acts p.s{font-size:.95cqw;font-weight:400;opacity:.78;line-height:1.34}
+
+  .foot{position:absolute;left:4.4cqw;right:4.4cqw;bottom:4.2cqw;
     display:flex;justify-content:space-between;align-items:flex-end;
-    font-size:1.15cqw;line-height:1.36;letter-spacing:.06em;text-transform:uppercase}
-  .foot b{font-size:2.2cqw;letter-spacing:-.015em;display:block;line-height:1}
-  .stamp{position:absolute;right:4cqw;top:36cqw;z-index:6;width:9cqw;height:9cqw;
-    border-radius:50%;background:var(--red);mix-blend-mode:multiply}
+    border-top:1px solid var(--ink);padding-top:1cqw}
+  .foot b{display:block;font-size:2cqw;line-height:1;letter-spacing:-.02em;
+    text-transform:uppercase}
+  .foot .micro{margin-top:.5cqw;font-size:.76cqw;line-height:1.14}
 
-  .grain{position:absolute;inset:0;z-index:50;pointer-events:none;mix-blend-mode:multiply;opacity:.45;
-    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/><feComponentTransfer><feFuncA type='linear' slope='0.3'/></feComponentTransfer></filter><rect width='200' height='200' filter='url(%23n)'/></svg>");
+  .sticker{position:absolute;right:4.4cqw;top:44cqw;transform:rotate(-13deg);
+    width:19cqw;height:19cqw}
+
+  .band{position:absolute;left:4.4cqw;right:4.4cqw;top:74cqw;
+    display:grid;grid-template-columns:repeat(4,1fr);gap:0 2cqw}
+  .band h3{font-size:.72cqw;letter-spacing:.14em;text-transform:uppercase;
+    font-weight:400;padding-bottom:.5cqw;border-bottom:1px solid var(--ink);
+    margin-bottom:.7cqw}
+  .band p{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+    font-size:.76cqw;line-height:1.16;letter-spacing:.02em;text-transform:uppercase;
+    font-weight:400;text-align:justify}
+
+  .manifesto{position:absolute;left:4.4cqw;top:86cqw;width:56cqw;
+    font-size:2.05cqw;line-height:1.02;letter-spacing:-.035em;
+    text-transform:uppercase;font-weight:700}
+  .manifesto em{font-style:normal;color:var(--pink)}
+  .side{position:absolute;right:4.4cqw;top:86cqw;width:26cqw}
+  .side p{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.76cqw;
+    line-height:1.18;text-transform:uppercase;letter-spacing:.02em;
+    font-weight:400;text-align:justify}
+  .side p + p{margin-top:1.1cqw}
+
+  .grain{position:absolute;inset:0;z-index:50;pointer-events:none;
+    mix-blend-mode:multiply;opacity:.42;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/><feComponentTransfer><feFuncA type='linear' slope='.3'/></feComponentTransfer></filter><rect width='200' height='200' filter='url(%23n)'/></svg>");
     background-size:200px 200px}
 </style></head>
 <body><main class="sheet">
 
-  <div class="plate p1"></div>
-  <div class="plate p2"></div>
-  <div class="plate p3"></div>
+  <canvas id="hero" width="1080" height="640"></canvas>
 
-  <div class="mast">
-    <h1>Static<br>Bloom</h1>
-    <div class="sub"><span>Three days of amplified music</span>
-      <span>Lisbon · 12—14 June 2026</span></div>
+  <div class="top">
+    <div>Static Bloom<br>Three days of amplified music</div>
+    <div style="text-align:center">LX Factory · Lisbon<br>12 — 14 June 2026</div>
+    <div style="text-align:right">No. 03<br>Edition / 1 400</div>
   </div>
 
-  <div class="grid">
-    <div class="col">
-      <h2>Thursday</h2>
-      <p>Nadia Rask</p>
-      <p>Ostroga</p>
-      <p class="sm">Kalimba Ensemble</p>
-      <p>Ferro &amp; Duarte</p>
-      <div class="sp"></div>
-      <p class="sm">Doors 19:00<br>Main hall</p>
-    </div>
-    <div class="col">
-      <h2>Friday</h2>
-      <p>Hantou</p>
-      <p>Sela Brik</p>
-      <p>Yusra</p>
-      <p class="sm">Low Tide Quartet</p>
-      <div class="sp"></div>
-      <p class="sm">Doors 18:00<br>Both halls</p>
-    </div>
-    <div class="col">
-      <h2>Saturday</h2>
-      <p>Brik &amp; Sela</p>
-      <p>Mireia Coll</p>
-      <p class="sm">Ensemble Pinhal</p>
-      <p>Ovnis do Sul</p>
-      <div class="sp"></div>
-      <p class="sm">Doors 17:00<br>Main hall</p>
-    </div>
-    <div class="col">
-      <h2>Extra</h2>
-      <p class="sm">Talks, listening room, record fair Sunday 12—18:00.<br><br>
-        Single day 28€<br>Three days 64€</p>
-    </div>
+  <div id="dm"></div>
+
+  <div class="acts">
+    <div><h2>Thu</h2><p>Nadia Rask</p><p>Ostroga</p>
+      <p class="s">Kalimba Ensemble<br>Ferro &amp; Duarte</p></div>
+    <div><h2>Fri</h2><p>Hantou</p><p>Sela Brik</p>
+      <p class="s">Yusra<br>Low Tide Quartet</p></div>
+    <div><h2>Sat</h2><p>Ovnis do Sul</p><p>Mireia Coll</p>
+      <p class="s">Ensemble Pinhal<br>+ 12 more</p></div>
   </div>
 
-  <div class="stamp"></div>
+  <svg class="sticker" viewBox="0 0 290 290" aria-label="Edition 03">
+    <defs><path id="ring" d="M145,145 m-108,0 a108,108 0 1,1 216,0 a108,108 0 1,1 -216,0"/></defs>
+    <circle cx="145" cy="145" r="140" fill="#15131A"/>
+    <text font-family="Helvetica Neue,Arial" font-size="23" font-weight="800"
+          fill="#FFE600" letter-spacing="2">
+      <textPath href="#ring" textLength="658" lengthAdjust="spacing">
+        THREE DAYS &#8226; THREE STAGES &#8226; THREE DAYS &#8226; THREE STAGES &#8226;
+      </textPath>
+    </text>
+    <circle cx="145" cy="145" r="62" fill="#FF2F92"/>
+    <text x="145" y="166" text-anchor="middle" font-family="Helvetica Neue,Arial"
+          font-size="62" font-weight="800" fill="#15131A" letter-spacing="-3">03</text>
+  </svg>
 
   <div class="foot">
-    <div><b>LX Factory</b>Rua Rodrigues de Faria 103<br>1300-501 Lisboa</div>
-    <div>staticbloom.pt<br>@staticbloom</div>
+    <div><b>LX Factory</b>
+      <div class="micro">Rua Rodrigues de Faria 103<br>1300-501 Lisboa</div></div>
+    <div class="micro" style="text-align:center">Single day 28 €<br>Three days 64 €<br>Camping 24 €</div>
+    <div style="text-align:right"><b>staticbloom.pt</b>
+      <div class="micro">Full programme<br>@staticbloom</div></div>
+  </div>
+
+  <div style="position:absolute;left:4.4cqw;right:4.4cqw;top:71.5cqw;height:1px;background:var(--ink)"></div>
+
+  <div class="band">
+    <div><h3>About</h3>
+      <p>Three days across two halls and one courtyard at LX Factory, built
+      around long sets rather than short ones. Nothing runs for less than
+      ninety minutes. The record fair takes over the yard on Sunday
+      afternoon and the stage stays open.</p></div>
+    <div><h3>Doors</h3>
+      <p>Thursday 19:00<br>Friday 18:00<br>Saturday 17:00<br>Sunday fair 12:00<br>
+      Last entry 02:00, no re-entry after that. Cash bar all weekend; two
+      card terminals at the main gate only.</p></div>
+    <div><h3>Access</h3>
+      <p>Step-free throughout both halls. Quiet room on the first floor,
+      open from 21:00. Free companion tickets, no paperwork. Assisted
+      listening loops in hall two.</p></div>
+    <div><h3>Getting there</h3>
+      <p>Rua Rodrigues de Faria 103, 1300-501 Lisboa. Tram 15 to Alcântara,
+      then eight minutes on foot. No parking on site; the Alcantara car
+      park is open until 04:00.</p></div>
+  </div>
+
+  <div class="manifesto">Ninety minutes<br>minimum. <em>No one</em><br>plays a short set.</div>
+  <div class="side">
+    <p>Static Bloom began in 2021 as a single afternoon in a warehouse on the
+    north bank. Three editions later it still runs on the same rule: the
+    programme is long, the bar is cheap, and nothing is ticketed twice.</p>
+    <p>Produced by Associação Pinhal with LX Factory. Supported by Câmara
+    Municipal de Lisboa and Rádio Quântica.</p>
   </div>
 
   <div class="grain"></div>
+
+<script>
+const GL={
+ A:['01110','10001','10001','11111','10001','10001','10001'],
+ B:['11110','10001','10001','11110','10001','10001','11110'],
+ C:['01110','10001','10000','10000','10000','10001','01110'],
+ E:['11111','10000','10000','11110','10000','10000','11111'],
+ I:['01110','00100','00100','00100','00100','00100','01110'],
+ L:['10000','10000','10000','10000','10000','10000','11111'],
+ M:['10001','11011','10101','10101','10001','10001','10001'],
+ N:['10001','11001','10101','10011','10001','10001','10001'],
+ O:['01110','10001','10001','10001','10001','10001','01110'],
+ S:['01111','10000','10000','01110','00001','00001','11110'],
+ T:['11111','00100','00100','00100','00100','00100','00100']};
+const hash=n=>{let h=Math.imul(n+1,2654435761)>>>0;h^=h>>>15;h=Math.imul(h,2246822519)>>>0;h^=h>>>13;return h>>>0;};
+
+/* ---- per-letter colour matrix ---------------------------------------- */
+function dotMatrix(el,word,o={}){
+  const {colors=['#15131A'],core='#F3EFE6',ghost='rgba(21,19,26,.18)',fx=true}=o;
+  word=word.toUpperCase();
+  const cells=[];
+  for(let r=0;r<7;r++)for(let li=0;li<word.length;li++){
+    const row=(GL[word[li]]||GL[' '])[r];
+    for(let c=0;c<5;c++)cells.push(row[c]==='1'?li:-1);
+    if(li<word.length-1)cells.push(-1);
+  }
+  el.style.gridTemplateColumns=`repeat(${cells.length/7},1fr)`;
+  el.innerHTML=cells.map((li,k)=>{
+    if(li<0)return `<i style="background:${ghost};transform:scale(.2)"></i>`;
+    const col=colors[li%colors.length], h=hash(k+7);
+    let bg;
+    if(fx&&h%7===0)      bg=`radial-gradient(circle,${core} 0 30%,${col} 33%)`;
+    else if(fx&&h%5===0){const a=15+(h>>>8)%150;
+                         bg=`linear-gradient(${a}deg,${col} 49.4%,#9a9a98 49.4%,#9a9a98 50.6%,${col} 50.6%)`;}
+    else                 bg=col;
+    return `<i style="background:${bg}"></i>`;
+  }).join('');
+}
+
+/* ---- three-ink halftone separation ----------------------------------- */
+function sep(canvas,plates,o={}){
+  const {paper='#F3EFE6',pitch=11,blur=17,maxR=.84}=o;
+  const w=canvas.width,h=canvas.height;
+  const ctx=canvas.getContext('2d');
+  ctx.globalCompositeOperation='source-over';
+  ctx.fillStyle=paper; ctx.fillRect(0,0,w,h);
+
+  for(const {draw,ink,angle=45,maxR:mr=maxR} of plates){
+    const src=document.createElement('canvas');
+    src.width=w; src.height=h;
+    const s=src.getContext('2d');
+    s.fillStyle='#fff'; s.fillRect(0,0,w,h);
+    s.filter=`blur(${blur}px)`;
+    draw(s,w,h);
+    s.filter='none';
+    const d=s.getImageData(0,0,w,h).data;
+
+    ctx.globalCompositeOperation='multiply';
+    ctx.fillStyle=ink;
+    const a=angle*Math.PI/180, cs=Math.cos(a), sn=Math.sin(a);
+    const diag=Math.hypot(w,h);
+    for(let u=-diag;u<diag;u+=pitch){
+      for(let v=-diag;v<diag;v+=pitch){
+        const x=w/2+u*cs-v*sn, y=h/2+u*sn+v*cs;
+        if(x<0||y<0||x>=w||y>=h) continue;
+        const i=(Math.floor(y)*w+Math.floor(x))*4;
+        const lum=(d[i]+d[i+1]+d[i+2])/765;
+        const r=(1-lum)*pitch*mr;
+        if(r>.4){ctx.beginPath();ctx.arc(x,y,r,0,6.2832);ctx.fill();}
+      }
+    }
+  }
+}
+
+function bloom(s,x,y,scale){
+  s.font=`700 ${Math.round(300*scale)}px "Helvetica Neue", Helvetica, Arial, sans-serif`;
+  s.fillText('BLOOM',x,y);
+}
+
+document.fonts.ready.then(()=>{
+  sep(document.getElementById('hero'),[
+    // plate 1 — type, pink, 15deg
+    {ink:'#FF2F92',angle:15,draw:(s,w,h)=>{s.fillStyle='#000';s.textBaseline='alphabetic';bloom(s,-30,520,1.0);}},
+    // plate 2 — the same type nudged, blue, 45deg  (riso misregistration)
+    {ink:'#2F3CFF',angle:45,draw:(s,w,h)=>{s.fillStyle='#000';bloom(s,-16,532,1.0);}},
+    // plate 3 — a radial wash, ink, 75deg  (depth, not another copy of the word)
+    {ink:'#15131A',angle:75,maxR:.5,draw:(s,w,h)=>{
+      const g=s.createRadialGradient(w*.30,h*.46,20,w*.30,h*.46,h*1.15);
+      g.addColorStop(0,'#fff');g.addColorStop(.42,'#d8d8d8');g.addColorStop(1,'#fff');
+      s.fillStyle=g; s.fillRect(0,0,w,h);}}
+  ],{pitch:10,blur:19,maxR:.86});
+
+  dotMatrix(document.getElementById('dm'),'STATIC',{
+    colors:['#FF2F92','#2F3CFF','#15131A','#3BCEAC','#BEB482','#FF6C2F'],
+    core:'#F3EFE6'
+  });
+});
+</script>
 </main></body></html>
